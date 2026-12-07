@@ -12,8 +12,8 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));height:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:'Huninn','PingFang TC','Noto Sans TC',sans-serif;line-height:1.6;font-size:18px}
 nav{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--paper);border-bottom:3px solid var(--ink);padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;display:flex;gap:6px;overflow-x:auto}
-nav a,nav button.nav-share{flex:1 0 auto;text-align:center;text-decoration:none;color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:2px 12px;font-size:15.5px;background:var(--paper);font-family:inherit;cursor:pointer}
-nav a:nth-child(1){background:var(--coral)}nav a:nth-child(2){background:var(--sky)}nav a:nth-child(3){background:var(--yellow)}nav a:nth-child(4){background:var(--green)}nav button.nav-share{background:#FFF1EE;font-weight:bold}
+nav a{flex:1 0 auto;text-align:center;text-decoration:none;color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:2px 12px;font-size:15.5px;background:var(--paper)}
+nav a:nth-child(1){background:var(--coral)}nav a:nth-child(2){background:var(--sky)}nav a:nth-child(3){background:var(--yellow)}nav a:nth-child(4){background:var(--green)}nav a:nth-child(5){background:var(--coral)}nav a:nth-child(6){background:var(--sky)}
 main{max-width:640px;margin:0 auto;padding:calc(64px + env(safe-area-inset-top,0px)) 14px 40px}
 section{margin-top:26px}h2::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--red);margin-right:8px}
 h1,h2,h3,p{margin:0}
@@ -98,19 +98,10 @@ nav a.on{box-shadow:0 3px 0 var(--ink);font-weight:bold}
 .trk i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .5s}
 .car{position:absolute;top:-16px;transform:translateX(-50%);font-size:22px;transition:left .5s}
 .win{margin:4px 0 0;font-weight:bold;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
-
-/* 分享旅伴彈窗與狀態列樣式 */
-.modal-bg{position:fixed;inset:0;z-index:50;background:rgba(43,68,82,.48);display:none;align-items:center;justify-content:center;padding:16px}
-.modal-bg.open{display:flex;animation:vin .2s ease-out}
-.modal-box{width:100%;max-width:420px;border:3px solid var(--ink);border-radius:26px;background:var(--paper);padding:18px;box-shadow:0 8px 0 var(--ink)}
-.sync-pill{display:inline-flex;align-items:center;gap:6px;border:2.5px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:12.5px;background:var(--green);margin-top:8px}
-.sync-dot{width:9px;height:9px;border-radius:50%;background:var(--teal);display:inline-block}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--paper);padding:8px 18px;border-radius:999px;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .25s}
-.toast.show{opacity:1}
 </style>
 </head>
 <body>
-<nav aria-label="主選單"><a href="#home">首頁</a><a href="#lists">清單</a><a href="#trip">行程</a><a href="#cost">費用</a><button type="button" class="nav-share" id="shareBtn">🔗 分享旅伴</button></nav>
+<nav aria-label="主選單"><a href="#home">首頁</a><a href="#lists">清單</a><a href="#trip">行程</a><a href="#cost">費用</a></nav>
 <main>
 <div class="view" id="v-home"><section id="home" style="margin-top:0">
 <div class="card hero">
@@ -121,11 +112,12 @@ nav a.on{box-shadow:0 3px 0 var(--ink);font-weight:bold}
 <path d="M162 66Q165 62 172 62L218 62Q225 62 228 66L244 108Q232 100 222 106Q214 122 203 108Q194 98 186 108Q176 124 168 108Q158 98 148 108Z" fill="#FFFFFF"/>
 <g class="sway"><g fill="none" stroke="#2B4452" stroke-linecap="round" stroke-width="4"><path d="M404 168C370 160 345 140 316 126"/><path d="M372 152C368 130 372 112 366 98" stroke-width="3"/><path d="M388 162C390 152 392 146 392 140" stroke-width="3"/></g><g transform="translate(314 124)"><use href="#b"/></g><g transform="translate(366 96) scale(1.05)"><use href="#b"/></g><g transform="translate(392 136) scale(.85)"><use href="#b"/></g></g>
 
+
 <g fill="#FFFFFF" stroke="#9FC3CE" stroke-width="1.5"><circle class="petal" cx="30" cy="10" r="3.5"/><circle class="petal" cx="85" cy="20" r="2.5" style="animation-delay:-2s;animation-duration:8s"/><circle class="petal" cx="140" cy="8" r="3" style="animation-delay:-4s"/><circle class="petal" cx="195" cy="15" r="4" style="animation-delay:-6s;animation-duration:9s"/><circle class="petal" cx="250" cy="6" r="2.5" style="animation-delay:-1s"/><circle class="petal" cx="300" cy="18" r="3.5" style="animation-delay:-5s;animation-duration:8s"/><circle class="petal" cx="345" cy="8" r="3" style="animation-delay:-3s"/><circle class="petal" cx="380" cy="20" r="2.5" style="animation-delay:-7s;animation-duration:9s"/></g><rect x="0" y="222" width="400" height="8" fill="#2B4452"/>
 <g class="drive"><rect x="0" y="194" width="64" height="26" rx="12" fill="#FFFCF6"/><rect x="8" y="200" width="14" height="10" rx="3" fill="#2D6478"/><rect x="26" y="200" width="14" height="10" rx="3" fill="#2D6478"/><rect x="44" y="200" width="14" height="10" rx="3" fill="#2D6478"/><rect x="0" y="212" width="64" height="5" fill="#AD2431"/><rect x="68" y="194" width="64" height="26" rx="12" fill="#AD2431"/><rect x="76" y="200" width="14" height="10" rx="3" fill="#FFFCF6"/><rect x="94" y="200" width="14" height="10" rx="3" fill="#FFFCF6"/></g>
+
 </svg>
 <div class="t"><h1>河口湖 × 東京<br>7天6夜小旅行</h1><p class="sub">2026.12.06 – 12.12・2位大人</p>
-<div class="sync-pill" id="syncBadge"><span class="sync-dot"></span><span id="syncText">房間 FUJI-1206 準備中…</span></div>
 <div class="count" aria-live="polite"><div><b id="cd">–</b><small>天</small></div><div><b id="ch">–</b><small>時</small></div><div><b id="cm">–</b><small>分</small></div></div>
 <p class="note" id="cdnote" style="margin-top:6px">距離起飛 TR866</p></div>
 </div>
@@ -150,31 +142,25 @@ nav a.on{box-shadow:0 3px 0 var(--ink);font-weight:bold}
 </section></div>
 <div class="view" id="v-trip"><section id="plan"><h2>每日行程</h2>
 <div class="days" role="tablist" id="days" aria-label="選擇日期"></div>
-<div class="card" style="padding:10px 12px;margin-bottom:10px;background:#FFF6D8">
-<div style="font-size:14px;font-weight:bold;margin-bottom:6px">🧭 隨身工具捷徑（搭車・點餐・購物一鍵開）</div>
-<div style="display:flex;flex-wrap:wrap;gap:6px">
-<a class="map" style="margin:0;background:var(--green);font-weight:bold" href="https://transit.yahoo.co.jp/" target="_blank" rel="noopener">🚃 Yahoo 乘換案內</a>
-<a class="map" style="margin:0;background:var(--yellow);font-weight:bold" href="https://world.jorudan.co.jp/mln/zh-tw/" target="_blank" rel="noopener">🚉 乘換案內（繁中）</a>
-<a class="map" style="margin:0;background:var(--coral);font-weight:bold" href="https://translate.google.com/?sl=ja&amp;tl=zh-TW&amp;op=images" target="_blank" rel="noopener">📷 圖片／菜單即時翻譯</a>
-<a class="map" style="margin:0;background:var(--sky);font-weight:bold" href="https://www.google.com/maps" target="_blank" rel="noopener">🗺️ 開啟地圖</a>
-</div>
-</div>
 <button class="btn" id="edtog" style="background:var(--yellow)">✏️ 編輯行程</button>
 <div class="card" id="wx"></div>
 <div class="card"><h3 class="daytitle" id="dtitle"></h3><div id="pg"></div><ul class="tl" id="tl"></ul></div>
 <div class="card" id="fd"></div>
 <div class="card" id="exp"></div>
 <p class="note">行程依你的主行程文件整理；12/7 天氣不佳就改走日間版本。</p>
-</section></div>
+</section><section id="coupon"><h2 style="background:var(--coral)">優惠券</h2><div class="card"><b>日本藥妝店＆購物優惠券</b><ul class="nl"><li>購物前先開優惠券頁面，結帳時出示畫面或條碼</li><li>Lawson Uchi Café × GODIVA 優惠券的條碼，請先截圖存在手機相簿，結帳時出示</li><li>優惠券有使用期限與適用店家，結帳前先確認</li></ul><div><a class="map" href="https://reurl.cc/NYd2Wp" target="_blank" rel="noopener">🎟️ 藥妝店＆購物優惠券</a></div></div></section>
+</div>
 <div class="view" id="v-lists"><section id="lists"><h2>待辦清單</h2>
 <div class="card" id="todo"></div>
 <h2 style="background:var(--sky)">出發前清單</h2>
 <div class="card" id="pre"></div>
 <h2 style="background:var(--yellow)">文件與電子資料</h2><div class="card" id="docs"></div><p class="note">手機建立四個資料夾：航班／住宿、交通、PokéPark、保險與緊急資料。</p>
 <h2 style="background:var(--green)">行李清單</h2>
+<div class="card"><b>這趟的穿搭原則</b><ul class="nl"><li class="im">氣溫比 12 月平均暖：河口湖約 5–18°C，東京約 7–17°C，最冷是 12/10 約 8–13°C 的冷雨</li><li class="im">主要是雨和濕冷，室內暖氣偏乾：薄內層加一件主力棉長外套，薄羽絨在清晨、傍晚和 12/10 冷雨日再加</li><li>棉長外套不防水：雨傘與輕便雨衣（斗篷式雨披）放在最好拿的位置，12/9 樂園用雨衣比傘方便</li><li>進室內會偏熱：針織和長袖好穿脫，備用襪子放隨身包，雨天腳濕才換得了</li><li>體感會比氣溫低：下雨加風，12/10 築地與台場風大，圍巾、手套、帽子怕冷就帶</li><li>各天溫度與穿搭細節，看「行程」頁每天的天氣卡</li></ul></div>
 <div class="card" id="pack"></div>
+<div class="card"><b>放置提醒</b><ul class="nl"><li class="im">行動電源、備用鋰電池與含鋰電池的電子設備放隨身行李，不放托運；充電器與線材可集中放在 3C 收納袋</li><li class="im">藥品保留原包裝，處方藥與每日必用藥放隨身行李，不要全部放托運</li><li>冬季日本室內暖氣可能較乾，保濕護唇膏、護手霜與乳霜放在隨身包或容易取用的位置</li></ul></div>
 <h2 style="background:var(--sky)">酷航行李與動線</h2><div class="card"><ul class="nl"><li class="im">每人隨身行李 10 kg</li><li class="im">去程託運：兩人共用 20 kg；回程託運：兩人共用 30 kg</li><li class="im">行動電源與備用電池放隨身行李，不放托運</li><li>12/6–12/8：帶行李箱移動；12/8 入住品川王子後，行李箱放房間</li><li>12/9–12/11：只帶各自隨身小包</li><li>12/12：退房後取回行李箱，再前往成田</li><li>河口湖清晨看晨光穿完整三層；白天爬新倉山依活動量調整中層，避免流汗後受冷</li></ul></div>
-<h2 style="background:var(--coral)">出發前最後檢查</h2><div class="card" id="fin"></div>
+<h2 style="background:var(--coral)">出發前最後勾選</h2><div class="card" id="fin"></div>
 </section></div>
 <div class="view" id="v-cost"><section id="cost"><h2 style="background:var(--sky)">費用（2 人合計）</h2>
 <div class="card cost">
@@ -190,46 +176,6 @@ nav a.on{box-shadow:0 3px 0 var(--ink);font-weight:bold}
 <section id="bak"><h2 style="background:var(--sky)">備份與還原</h2><div class="card" id="bu"></div></section></div>
 <footer>🗻 旅途愉快！</footer>
 </main>
-
-<!-- 分享旅伴與雲端同步代碼彈窗 -->
-<div class="modal-bg" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
-<div class="modal-box">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-<h3 id="shareTitle" style="font-size:20px">💌 分享給旅伴一起用</h3>
-<button type="button" class="del" id="closeShare">✕</button>
-</div>
-<p class="note" style="margin-bottom:10px">只要把專屬連結傳給旅伴，你們打開同一個「房間代碼」，清單勾選、行程編輯、花費記帳都會即時同步！</p>
-<div style="border:3px solid var(--ink);border-radius:18px;background:var(--yellow);padding:10px 12px;text-align:center;margin-bottom:10px">
-<small style="display:block;font-size:13px">目前共用房間代碼</small>
-<b id="roomCodeText" style="font-size:22px;letter-spacing:1px">FUJI-1206</b>
-</div>
-<button type="button" class="btn" id="copyShareUrl" style="background:var(--green);font-weight:bold">📋 複製專屬同步網址</button>
-<hr style="border:0;border-top:3px dashed var(--ink);margin:12px 0">
-<p class="note" style="margin-bottom:6px">或輸入旅伴給你的房間代碼切換：</p>
-<div class="xrow">
-<input class="xin" id="roomInput" placeholder="例如：FUJI-1206" style="margin:0;text-transform:uppercase">
-<button type="button" class="btn" id="joinRoomBtn" style="flex:0 0 84px;margin:0;background:var(--sky)">切換</button>
-</div>
-</div>
-</div>
-
-<!-- 外部連結開啟提示彈窗（解決預覽環境沙盒擋跳轉問題） -->
-<div class="modal-bg" id="linkModal" role="dialog" aria-modal="true" aria-labelledby="linkTitle">
-<div class="modal-box">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-<h3 id="linkTitle" style="font-size:19px">🔗 開啟外部網頁</h3>
-<button type="button" class="del" id="closeLink">✕</button>
-</div>
-<p class="note" style="margin-bottom:8px">預覽視窗受瀏覽器安全限制無法直接跳轉外部網站（正式部署後即可直接點開）。你現在可以先複製網址貼到瀏覽器查看：</p>
-<input class="xin" id="linkUrlBox" readonly style="font-size:14px;background:#FFF6D8">
-<div class="xrow">
-<button type="button" class="btn" id="copyLinkBtn" style="background:var(--green);font-weight:bold">📋 複製網址</button>
-<a class="btn" id="directLinkBtn" href="#" target="_blank" rel="noopener noreferrer" style="text-align:center;text-decoration:none;background:var(--sky);line-height:1.8">↗ 嘗試新分頁開啟</a>
-</div>
-</div>
-</div>
-<div class="toast" id="toast"></div>
-
 <script>
 const T={air:['飛機','t-air'],train:['電車','t-train'],bus:['巴士','t-bus'],walk:['步行','t-walk']};
 const D=[
@@ -237,85 +183,77 @@ const D=[
 ['03:00','大園莊記恩典豆漿買早餐，04:00 接豪',['walk'],0,['*車上先吃蛋餅、蘿蔔糕、芋頭饅頭；鍋貼趁熱吃，備紙巾與小袋子','!豆漿安檢前喝完']],
 ['04:30','停車在二航廈 P3 公務停車場 B1，搭航廈巴士（4:36／4:51）到一航廈出境報到',['walk','bus'],0,['航廈巴士 4:36 或 4:51 擇一搭，趕不上就依現場最近一班']],
 ['05:00','酷航櫃檯報到、托運，再出境、安檢',['walk'],0,['!登機前看登機門與登機時間，不要只看起飛時間','確認護照與托運行李，兩人分工排隊']],
-['06:50','TR866 桃園 → 成田（10:55 抵達成田第 1 航廈南翼）',['air'],0,['酷航 Scoot 停靠成田機場第 1 航廈南翼（Terminal 1 South Wing）'],[['📍 第1航廈南翼','成田國際機場第1航廈'],['🏢 成田第1航廈樓層指南','https://www.narita-airport.jp/ch2/map?terminal=1',null,'u']]],
-['11:00','入境、領行李、海關（約 11:50）',['walk'],0,['*成田入境後可買飯糰、三明治、瓶裝水','出關後沿「鐵道（Railways / JR）」指標下到 B1 樓層']],
-['12:00','JR 成田機場第1航廈站：兌換 N’EX 實體票 → 搭乘往新宿',['train'],1,['11:50 前到第 1 航廈 B1 的「JR 東日本旅行服務中心」或「綠色窗口／指定席售票機」兌換／劃位 N’EX 實體車票（訂單 BCY653883）','!目標 12:00–12:20 班次（注意 N’EX 分成往新宿與往橫濱兩節編組，務必看清楚車廂號碼）；延誤就搭同日後續班次'],[['🚉 路線','成田機場站','新宿站'],['📖 N’EX 換票與搭乘圖文教學','https://www.funliday.com/posts/narita-airport-tokyo-jr-nex/',null,'u'],['🎫 JR官方取票／指定席教學','https://www.jreast.co.jp/multi/zh-CHT/nex/tickets/',null,'u'],['🕒 N’EX 時刻表官網','https://www.jreast.co.jp/multi/zh-CHT/nex/',null,'u']]],
+['06:50','TR866 桃園 → 成田（10:55 抵達）',['air'],0,[],[['📍 第1航廈','成田國際機場第1航廈']]],
+['11:00','入境、領行李、海關（約 11:50）',['walk'],0,['*成田入境後可買飯糰、三明治、瓶裝水']],
+['12:00','JR 成田機場站確認／兌換 N’EX，搭乘 → 新宿',['train'],1,['11:50 前先確認或兌換 N’EX 車票','!目標 12:00–12:20 班次；延誤就搭同日後續班次'],[['🚉 路線','成田機場站','新宿站']]],
 ['13:30','抵達新宿，走新南口到 Busta',['walk'],0,['*買午餐、飲料並確認月台']],
 ['14:45','富士急巴士 1373-1：新宿 Busta → 河口湖站',['bus'],1,['座位 01A，提早到站，備好憑證','!車上吃簡單、不灑出的食物，避免泡麵、炸物、酒類'],[['📍 上車處','Busta新宿 高速巴士總站']]],
 ['16:20','河口湖站搭東橫INN免費接駁到飯店',['bus'],0,['滿車或錯過班次就搭計程車','出站後右側「旅館・飯店接送巴士乘車點」等車','河口湖站發車約 16:30、16:45，時刻以官網為準'],[['🔗 接駁車時刻表','https://www.toyoko-inn.com/china/campaign/pickup/kawaguchiko/',null,'u'],['🚶 路線','河口湖站','東橫INN 富士河口湖大橋']]],
 ['17:00','入住、湖大橋附近短散步',['walk'],0,['天黑前在湖大橋附近走走，冬天傍晚很冷','先確認餐廳營業與最後點餐時間']],
 ['18:00','附近餐廳晚餐，再到 Ogino 超市購買',['walk'],0,['*晚餐吃餺飥或簡餐','$Ogino 超市：飲料、水果與零食','20:00 後回飯店休息，不再安排遠程'],[['📍 Ogino 超市','オギノ 富士河口湖']]]]},
-{d:'12/7',w:'一',t:'河口湖核心日：新倉山・天晴號遊船・大石公園',i:[
-['06:00','湖畔看日出（06:40，天氣好才去）',['walk'],0,['!下雨、濃霧、強風、地面結冰就取消，改日間版','日出方向：富士山在湖西南側，看到的是晨光照亮富士山，不是太陽從山後升起','體感約 -3～-6°C：三層穿法，暖暖包放外套口袋','清晨不要靠周遊巴士']],
+{d:'12/7',w:'一',t:'河口湖核心日：新倉山・大石公園・楓葉迴廊',i:[
+['06:00','湖畔看日出（06:40，天氣好才去）',['walk'],0,['!下雨、濃霧、強風、地面結冰就取消，改日間版','日出方向：富士山在湖西南側，看到的是晨光照亮富士山，不是太陽從山後升起','清晨約 7°C 又有雨，日出多半看不到，睡飽再出門','清晨不要靠周遊巴士']],
 ['08:00','回飯店暖身休息',['walk'],0,['回室內先脫中層，避免汗濕後更冷']],
-['08:30','飯店 → 河口湖站 → 富士急行線到下吉田站',['bus','train'],0,['選 09:30 前抵達的班次','東橫INN 飯店發車接駁車 08:00–09:00 每 10 分鐘一班'],[['🔗 東橫INN接駁時刻表','https://www.toyoko-inn.com/china/campaign/pickup/kawaguchiko/',null,'u'],['🚉 路線','河口湖站','下吉田站']]],
-['09:30','下吉田本町商店街，再到新倉山淺間公園看忠靈塔＋富士山',['walk'],1,['!結霜濕滑要放慢，結冰寧可放棄登高','約 398 階：先少穿一層，到展望台再加外套手套','被雲遮住最多等 30 分鐘，不要一直等','*商店街早上以街景與咖啡為主'],[['📍 新倉山','新倉山淺間公園']]],
-['12:00','午餐（河口湖站周邊）',['walk'],0,['*餺飥不動 河口湖站前店；備選甲州餺飥小作']],
-['13:15','走路到乘船處，搭遊覽船天晴號（約 20 分，¥1,000）',['walk'],1,['河口湖站步行至乘船處約 10 分鐘，冬季每 30 分鐘一班（13:00、13:30、14:00…），午間航班最充裕不用趕末班船','票價 ¥1,000，準備現金（資料不一，有說不能刷卡）；風浪大停航就直接改搭紅線巴士'],[['📍 乘船處','河口湖遊覧船天晴'],['🔗 天晴號時刻表官網','https://www.fujigokokisen.jp/contents/appare/price.php',null,'u']]],
-['14:00','乘船處搭紅線周遊巴士 → 大石公園',['bus'],1,['在「遊覽船・山麓纜車入口」站上車直達終點大石公園（紅線營運約 09:00–18:54、每 15 分鐘一班）','$逛河口湖自然生活館'],[['📍 大石公園','大石公園 河口湖'],['🔗 紅線周遊巴士時刻/路線','https://bus.fujikyu.co.jp/fujitour/kawaguchiko/',null,'u'],['🗺️ 紅線路線圖與時刻PDF','https://bus.fujikyu.co.jp/pdf/omni_map_202610.pdf',null,'u']]],
-['15:00','楓葉迴廊 → 沿湖畔散步或搭紅線往飯店方向逛',['walk','bus'],0,['!12 月初葉子多半已落，主要當湖畔散步看富士山','從大石公園一路往回飯店方向逛，累了隨時搭紅線巴士，完全不走回頭路','*找咖啡或甜點店暖身，日落約 16:30，天黑前回到飯店附近'],[['📍 楓葉迴廊','河口湖 紅葉回廊']]],
-['16:30','走路或搭紅線、計程車回飯店，18:00 飯店周邊晚餐',['bus'],0,['$FUJIYAMA COOKIE、桔梗信玄餅、甲州葡萄汁（酒放托運）、餺飥乾麵、柚子七味、漬物','天上山纜車 12/7–12/18 停駛，不排']]]},
-{d:'12/8',w:'二',t:'河口湖大橋晨拍 → 新宿 → 品川 → 淺草夜遊',i:[
-['08:15','飯店早餐後，輕裝散步到河口湖大橋／產屋崎拍清晨富士山',['walk'],0,['東橫INN 就在河口湖大橋旁，早上湖面平靜最有機會拍到富士山倒影','天氣冷記得穿好防風外套與手套']],
-['09:10','退房，09:20 搭接駁車到河口湖站',['bus'],0,['飯店發車 09:00、09:20、09:40 皆有班次，車程約 5–10 分鐘'],[['🔗 東橫INN接駁時刻表','https://www.toyoko-inn.com/china/campaign/pickup/kawaguchiko/',null,'u']]],
-['09:35','拍「河口湖站＋富士山」經典合照 ＆ 伴手禮最後採買',['walk'],0,['$站內 Gateway Fujiyama 買富士山吐司、信玄餅與車上午餐點心','對面 Lawson 河口湖站前店也能拍富士山打卡照'],[['📍 河口湖站','河口湖駅']]],
-['10:30','河口湖 → 新宿高速巴士',['bus'],0,['以車票時間為準，若想改往東京站或品川站（港南口）可參考下方官網時刻表','巴士可能塞車，時間保留彈性'],[['🚉 路線','河口湖站','新宿站'],['🔗 往新宿高速巴士時刻表','https://bus.fujikyu.co.jp/lp/zh-cht-shinjuku-kawaguchiko/',null,'u'],['🔗 往東京站高速巴士','https://bus.fujikyu.co.jp/highway/fujisan/',null,'u'],['🔗 往品川(港南口)巴士','https://bus.fujikyu.co.jp/highway/haneda-fujisan/',null,'u']]],
-['13:00','新宿 Busta → 山手線／埼京線到品川',['train'],0,[],[['🚉 路線','新宿站','品川站']]],
-['14:15','品川王子寄放行李，15:00 辦理入住放行李',['walk'],0,['品川站高輪口步行約 2 分鐘','行李箱放好後換背輕便隨身小包出發'],[['📍 飯店','品川王子大飯店']]],
-['15:45','品川 → 淺草（京急線直通都營淺草線，約 30–35 分）',['train'],0,['可搭都營淺草線直達「淺草站」不用轉車'],[['🚉 路線','品川站','淺草站']]],
-['16:30','淺草寺雷門・仲見世通・夜拍晴空塔',['walk'],1,['!仲見世通店家約 17:00–18:00 陸續關門，想逛伴手禮先逛','傍晚點燈後的淺草寺本堂與五重塔很有氣氛','可散步到隅田公園或吾妻橋拍夜色晴空塔'],[['📍 淺草寺','淺草寺'],['📍 晴空塔拍攝點','吾妻橋']]],
-['18:30','淺草晚餐，20:30 返回品川休息',['walk','train'],0,['*淺草今半壽喜燒、大黑家天婦羅、文字燒、一蘭拉麵或居酒屋','$人形燒、雷粔籹、舟和芋羊羹','隔天 07:30 要出發去寶可夢樂園，不要太晚回飯店'],[['🚉 回程路線','淺草站','品川站']]]]},
-{d:'12/9',w:'三',t:'寶可夢樂園 PokéPark KANTO（精英訓練家攻略）',i:[
-['07:30','品川 → 新宿 → 京王讀賣樂園站',['train'],0,['不帶行李箱，背輕便斜背包（帶行動電源、防滑運動鞋）'],[['🚉 路線','品川站','京王讀賣樂園站']]],
-['08:45','搭 Sky Shuttle 接駁巴士／纜車到讀賣樂園入口',['bus'],0,['從讀賣樂園主閘門走到 PokéPark 入口約 10 分鐘，入園前先把護照與 Ace Trainer’s Pass QR 準備好'],[['📍 樂園','よみうりランド'],['🔗 PokéPark 官方網站','https://www.pokepark-kanto.co.jp/',null,'u'],['📖 精英通行證完整實戰攻略','https://www.funliday.com/posts/pokepark-kanto-guide/',null,'u']]],
-['09:30','入園黃金 10 分鐘：邊走邊用 App 抽整理券＋護照安檢',['walk'],1,['!兩人都帶護照實名驗證，禁帶外食、酒精、瓶罐、行李箱、自拍棒、腳架','!過讀賣樂園主閘門立刻開海外版官方 App 組隊抽整理券：① 首搶「親親寶可夢小屋（ふれあいハウス）」互動合影（全園最快發完）② 次搶「寶可夢發燒友商店」入場券']],
-['10:30','草紗鎮巡禮：草紗公館專屬合影＋領取限定贈品＋優先搭設施',['walk'],1,['持 Ace Trainer’s Pass 可進「皮卡布同樂室」個別與限定服裝皮卡丘／伊布合影，記得兌換原創周邊贈品','走優先通道免費搭乘兩大設施：「皮卡皮卡大派對」＆「布伊布伊布步遊」旋轉木馬','草紗鎮「寶可夢中心」可帶玩偶給喬伊小姐放上回復機恢復 HP']],
-['12:00','園內午餐：伊布咖啡廳／皮卡丘飯糰屋',['walk'],0,['*園內完全無現金：只收信用卡、PayPay 或西瓜卡（不可帶外食）','*推薦伊布家族拉花飲品、皮卡丘飯糰屋（附隨機餐盤）、卡比獸爆米花桶']],
-['13:20','草紗鎮街頭遊行「皮卡布泡泡嘉年華」→ 寶可夢森林探險',['walk'],1,['街頭遊行約 13:20（或 15:55）登場，提前 15 分鐘站街邊卡位看皮卡丘伊布跳舞','精英通行證不限時段自由進出「寶可夢森林」（500m 步道＋110 階樓梯），終點有巨型噴火龍與黑暗隧道']],
-['16:30','草紗鎮道館秀「皮卡皮卡電光閃閃」（已預約保留席）',['walk'],1,['!15:15 前先去洗手間與補水，再前往道館報到入座']],
-['17:00','依整理券逛發燒友商店買限定周邊，18:30 回品川',['train'],0,['$初代 151 圖鑑隨機徽章（一次買 10 顆加贈禮物球展示盒）、樂園限定髮箍','*晚餐留在品川飯店：壽司、天婦羅、涮涮鍋或簡單外帶']]]},
-{d:'12/10',w:'四',t:'東京灣：豐洲千客萬來 → 台場寶可夢・UQ/GU/coca 血拚',i:[
-['09:30','品川 → 豐洲「千客萬來」（經新橋轉海鷗線至市場前站）',['train'],0,['早上睡飽再出發，海鷗線高架視野好，沿途看彩虹大橋與東京灣','市場前站步行連通直達「豐洲 千客萬來」'],[['🚉 路線','品川站','豊洲 千客万来']]],
-['10:30','豐洲 千客萬來：免預約海鮮早午餐＋頂樓免費海景足湯',['walk'],1,['*全部免預約現場點餐：海鮮串燒、丸武玉子燒、抹茶甜點、鮪魚蓋飯小碗分食','頂樓 8F「千客萬來足湯庭園」免費泡腳，邊泡邊看東京灣與彩虹大橋（記得自備小毛巾擦腳）','!10:30 剛營業時人最少，先逛先吃最悠閒'],[['📍 豐洲千客萬來','豊洲 千客万来']]],
-['13:00','海鷗線：市場前站 → 台場（AQUA CiTY & DiverCity）',['train'],0,['搭海鷗線約 12 分鐘直達「台場站」'],[['🚉 路線','市場前駅','アクアシティお台場']]],
-['13:30','AQUA CiTY 3F「Pokémon Store 東京灣店」＆ DECKS 昭和懷舊街',['walk'],1,['$Pokémon Store お台場店（AQUA CiTY 3F）：先逛寶可夢官方商店限定周邊','有時間可順逛隔壁 DECKS 4F「台場一丁目商店街」（昭和懷舊老街＆章魚燒博物館）'],[['📍 Pokémon Store 東京灣店','ポケモンストア お台場店'],['📍 DECKS 台場','デックス東京ビーチ']]],
-['15:00','DiverCity 東京廣場：一站買齊 UNIQLO、GU、coca 衣服',['walk'],1,['$DiverCity 館內同時集齊三大平價服飾：UNIQLO（5F）、GU（5F）、coca 平價日系女裝（4F），全室內試穿超方便','護照記得帶在身上滿額辦退稅；門口還能順拍實物大獨角獸鋼彈立像'],[['📍 DiverCity 東京廣場','ダイバーシティ東京 プラザ']]],
-['17:00','台場海濱公園拍彩虹大橋夜景 → 台場免預約海景晚餐 → 19:30 回品川',['walk','train'],0,['傍晚散步到海濱公園拍自由女神像與點燈後的彩虹大橋（海風涼記得穿外套）','*免預約晚餐推薦：AQUA CiTY 5F「東京拉麵國技館 舞」、Eggs ’n Things 鬆餅、金子半之助（DiverCity 美食街）或 Kua Aina 夏威夷漢堡'],[['📍 台場海濱公園','お台場海浜公園'],['🚉 回程路線','台場駅','品川站']]]]},
-{d:'12/11',w:'五',t:'池袋太陽城：最大寶可夢中心・UQ/GU・唐吉訶德血拚',i:[
-['09:15','品川 → 池袋（JR 山手線直達，約 28 分）',['train'],0,['不用轉車，從池袋站東口（35 號出口）步行約 8 分鐘即可抵達太陽城 Sunshine City'],[['🚉 路線','品川站','池袋太陽城']]],
-['10:00','太陽城 2F：寶可夢中心 MEGA TOKYO ＆ Pikachu Sweets',['walk'],1,['10:00 一開門先衝！全東京最大級寶可夢旗艦店，門口有巨型噴火龍與皮卡丘迎賓','$把還沒買齊的限定玩偶、卡套、文具與 MEGA TOKYO 限定商品在這裡一次補齊','*順便買旁邊「Pikachu Sweets by Pokémon Cafe」皮卡丘造型馬卡龍與特調飲品（外帶制免預約）'],[['📍 寶可夢中心 MEGA TOKYO','ポケモンセンターメガトウキョー'],['🔗 太陽城官網指南','https://sunshinecity.jp/zh-tw/',null,'u']]],
-['12:00','免預約午餐：太陽城 3F 餐廳街 或 池袋東口無敵家拉麵',['walk'],0,['*全部免預約現場候位：太陽城 3F「利久牛舌」、「梅丘壽司美登利（外帶/立食）」、大戶屋，或步行 5 分鐘吃「麵創房 無敵家」濃厚豚骨拉麵']],
-['13:30','頂樓「陽光水族館」或 太陽城 3F「萬代扭蛋百貨公司總本店」',['walk'],1,['$3F 萬代扭蛋百貨總本店擁有 3,000 台扭蛋機（寶可夢、吉伊卡哇、三麗鷗），同棟還有三麗鷗、吉卜力橡子共和國與 LoFt','想看天空企鵝與水母水槽可上頂樓「陽光水族館」（視體力自由選擇）'],[['📍 扭蛋百貨總本店','ガシャポンのデパート 池袋総本店'],['📍 陽光水族館','サンシャイン水族館']]],
-['15:30','池袋東口購物圈：UNIQLO 池袋東口旗艦店 ＆ GU ＆ 唐吉訶德',['walk'],1,['$出太陽城往池袋東口車站方向走，整區集中了超大型「UNIQLO 池袋東口店」、「GU 池袋東口店」以及「唐吉訶德 池袋東口站前店」','$如果昨天在台場沒買夠衣服、零食、藥妝或伴手禮，今天在這裡一次補齊並辦退稅（護照必帶）'],[['📍 UNIQLO 池袋東口店','ユニクロ 池袋東口店'],['📍 唐吉訶德 池袋東口站前店','ドン・キホーテ 池袋東口駅前店']]],
-['18:30','池袋免預約晚餐（一蘭拉麵／迴轉壽司／炸牛排），20:30 回品川',['walk','train'],0,['*免預約晚餐推薦：一蘭拉麵 池袋東口店、天下壽司（平價迴轉壽司）、炸牛排本村（牛かつもと村）或 Torikizoku 鳥貴族串燒','回品川王子後整理所有戰利品與明天回國行李'],[['🚉 回程路線','池袋站','品川站']]]]},
+['08:30','飯店 → 河口湖站 → 富士急行線到下吉田站',['bus','train'],0,['選 09:30 前抵達的班次'],[['🚉 路線','河口湖站','下吉田站']]],
+['09:30','新倉山淺間公園（雨停或小雨才去）：忠靈塔＋富士山',['walk'],1,['!先看雨雲雷達：雨停或小雨才去，大雨就改下面的室內備案','!☔ 室內備案：河口湖音樂與森林美術館或久保田一竹美術館，約 09:30–11:30（營業日與時間先確認）','石階約 398 階，雨後濕滑慢走；先少穿一層，到展望台再加外套手套','被雲遮住最多等 30 分鐘，不要一直等','*商店街早上以街景與咖啡為主'],[['📍 新倉山','新倉山淺間公園'],['☔ 音樂森林美術館','河口湖音樂與森林美術館'],['☔ 一竹美術館','久保田一竹美術館']]],
+['12:15','午餐',['walk'],0,['*餺飥不動 河口湖站前店；備選甲州餺飥小作']],
+['13:15','紅線周遊巴士到大石公園',['bus'],1,['紅線一日券依當天搭乘次數決定','$逛自然生活館'],[['📍 大石公園','大石公園 河口湖']]],
+['14:15','楓葉迴廊：沿湖散步看富士山',['walk','bus'],1,['!12 月初葉子多半已落，可能只剩枯枝，主要當湖畔散步看富士山','從大石公園往回飯店方向逛，累了搭紅線巴士','$沿路可逛河口湖自然生活館、音樂與森林美術館（有空再進去）'],[['📍 楓葉迴廊','河口湖 紅葉回廊']]],
+['15:15','搭遊覽船天晴號（約 20 分，¥1,000）',['walk'],1,['!冬季約 9:30–16:00、每 30 分鐘一班，出發前看官網確認末班與週一是否營運','雨大或風浪大停航，就改成往飯店方向逛','票價 ¥1,000，準備現金（資料不一，有說不能刷卡）'],[['📍 乘船處','河口湖遊覧船天晴'],['🔗 官網','https://www.fujigokokisen.jp/contents/ensoleille/',null,'u']]],
+['16:00','往飯店方向逛：湖畔散步、咖啡或甜點休息',['walk'],0,['*找咖啡或甜點店暖身','日落約 16:30，天黑前回到飯店附近']],
+['16:30','走路或搭計程車、紅線回飯店，18:00 飯店周邊晚餐',['bus'],0,['$FUJIYAMA COOKIE、桔梗信玄餅、甲州葡萄汁（酒放托運）、餺飥乾麵、柚子七味、漬物','天上山纜車 12/7–12/18 停駛，不排']]]},
+{d:'12/8',w:'二',t:'河口湖看富士山 → 新宿 → 品川',i:[
+['08:40','退房，行李先寄放東橫INN（先問櫃台）',['walk'],0,['富士山預期下午能見度較高，上午放慢步調','寄放時間與取行李時間跟櫃台確認'],[['🔗 接駁車時刻表','https://www.toyoko-inn.com/china/campaign/pickup/kawaguchiko/',null,'u']]],
+['10:00','上午悠閒：咖啡廳、河口湖站周邊逛逛',['walk'],0,['*早午餐或咖啡，避開 12 點人潮','上午有雨就待室內，等下午放晴','$先看伴手禮，不要太早提著走']],
+['13:30','午餐，再搭紅線巴士往大石公園',['bus'],0,['*餺飥或簡餐','預留 16:15 回河口湖站的時間']],
+['14:15','大石公園：下午看富士山（能見度較高）',['bus','walk'],1,['!先看 fuji-san.info 當日指數與雲況','被雲遮住最多等 30 分鐘','$自然生活館逛逛'],[['📍 大石公園','大石公園 河口湖']]],
+['15:30','楓葉迴廊或湖畔散步，最後看一次富士山',['walk'],0,['昨天沒去的景點可以排這裡','日落約 16:30，天色變暗前往回走'],[['📍 楓葉迴廊','河口湖 紅葉回廊']]],
+['16:15','回飯店取行李，走到河口湖站',['bus'],0,['!17:00 巴士前至少 15 分鐘到站，備好車票','$車上點心與最後伴手禮']],
+['17:00','河口湖 → 新宿高速巴士（約，以車票時間為準）',['bus'],1,['車程約 1.5–2 小時，塞車可能更久','!還沒買票請到站或官網確認最近班次與空位'],[['🚉 路線','河口湖站','新宿站']]],
+['19:00','新宿 → 品川，晚餐',['train'],0,['*新宿或品川吃晚餐，不要太晚','淺草改到其他天，12/8 不排'],[['🚉 路線','新宿站','品川站']]],
+['20:00','入住品川王子（預計晚到，可先通知飯店）',['walk'],0,['!晚於 20:00 入住，先通知飯店','行李多時搭計程車回飯店'],[['📍 飯店','品川王子大飯店']]]]},
+{d:'12/9',w:'三',t:'寶可夢樂園 PokéPark KANTO',i:[
+['07:30','品川 → 新宿 → 京王讀賣樂園站',['train'],0,['不要帶行李箱，帶小斜背包'],[['🚉 路線','品川站','京王讀賣樂園站']]],
+['08:45','搭 Sky Shuttle 到讀賣樂園入口',['bus'],0,['確認開園、身份驗證和排隊位置'],[['📍 樂園','よみうりランド']]],
+['09:30','入園：QR、護照驗證、行李檢查',['walk'],1,['!兩人都帶護照，Ace Trainer’s Pass QR 先存好','!禁帶：外食、酒精、瓶罐、行李箱、推車、自拍棒、腳架、無人機','園內組隊預約遊玩項目']],
+['10:45','開官方 App 申請號碼牌，逛草紗鎮',['walk'],0,['申請商店、互動設施等可用號碼牌']],
+['12:00','園內午餐',['walk'],0,['*園內不可帶外食，無現金：刷卡、PayPay 或西瓜卡']],
+['13:00','寶可夢森林',['walk'],1,['穿防滑鞋，有坡道與階梯']],
+['16:30','草紗鎮道館秀（至 16:55，已預約）',['walk'],1,['!15:15 前先處理洗手間與補水']],
+['17:00','依號碼牌逛商店，18:30 回品川',['train'],0,['*晚餐留在飯店：壽司、天婦羅、涮涮鍋或簡單外帶']]]},
+{d:'12/10',w:'四',t:'築地 → 台場',i:[
+['08:15','品川 → 築地',['train'],0,[],[['🚉 路線','品川站','築地場外市場']]],
+['09:00','築地場外市場',['walk'],1,['09:00 前以批發為主，09:00 後再慢慢逛','!店家休息日不同，出發前逐店確認','不邊走邊吃，不帶行李箱進窄巷','*海鮮丼兩人分食、玉子燒、海鮮串','$海苔、昆布、柴魚片、乾貨；不買需保冷的生鮮'],[['📍 築地','築地場外市場']]],
+['11:30','築地 → 台場',['train'],0,[],[['🚉 路線','築地場外市場','台場 AQUA CiTY']]],
+['12:15','台場午餐',['walk'],0,['*AQUA CiTY、DECKS 或 DiverCity，雨天好調整']],
+['13:30','台場海濱公園、彩虹大橋、自由女神像',['walk'],1],
+['15:00','購物',['walk'],0,['$DiverCity 動漫角色商品、明信片、小型紀念品','食品伴手禮留到品川站一次買齊']],
+['17:30','夕色與晚餐，19:30 回品川',['train'],0,['*選能看彩虹大橋的餐廳','築地加台場已是完整一天，不再硬塞淺草']]]},
+{d:'12/11',w:'五',t:'橫濱：港未來 → 紅磚倉庫 → 中華街',i:[
+['08:45','品川 → 橫濱 → 港未來／櫻木町',['train'],0,[],[['🚉 路線','品川站','港未來站']]],
+['10:00','港未來散步：日本丸、Queen’s Square 或 MARK IS',['walk'],0,['*午餐選海景或商場餐廳，不要中午才臨時找中華街名店','想搭纜車看當日排隊，不列必要項目']],
+['13:00','橫濱紅磚倉庫與紅磚公園',['walk'],1,['$服飾、雜貨、文具、紅磚倉庫限定商品'],[['📍 紅磚倉庫','橫濱紅磚倉庫']]],
+['15:00','山下公園 → 中華街',['walk'],1,['*分食點心式：肉包、小籠包、燒賣、杏仁豆腐','$中華街月餅、肉包'],[['📍 中華街','橫濱中華街']]],
+['18:00','晚餐：中華街或元町',['walk'],0,['!霧笛樓需先確認 12 月營業與預約','$橫濱煉瓦、鳩サブレー、馬卡龍：最後集中買，不要一路提著']],
+['19:30','橫濱 → 品川，回飯店休息',['train'],0,['不再安排澀谷，避免過度奔波']]]},
 {d:'12/12',w:'六',t:'品川 → 成田 → 回家',i:[
 ['09:00','整理行李、退房、寄放行李',['walk'],0,['!酒類放托運；餺飥乾麵和餅乾最後一天再整理']],
 ['10:00','飯店設施一項，11:30 品川站最後購物與午餐',['walk'],0,['水族館最適合最後半天；以當日營業時間為準','$東京伴手禮、甜點、便當、藥妝']],
 ['15:15','取行李，品川站 JR 月台搭 N’EX → 成田（15:40–16:30）',['train'],1,['使用回程那張車票','最後半天不再跑遠'],[['🚉 路線','品川站','成田國際機場第1航廈']]],
 ['16:30','第 1 航廈南翼 4F：報到、托運、安檢',['walk'],0,['!TR875 報到安檢預留 17:00–18:00，依 Terminal 1／South Wing 指示','*機場晚餐與免稅購物']],
 ['19:55','TR875 成田起飛（23:10 抵達桃園）',['air']]]}];
-const L={todo:['領取 N’EX 實體車票（2 張）','準備 Suica／西瓜卡','12/9 寶可夢樂園：下載海外版官方 App、帶護照實名入園＆存好 Ace Trainer’s Pass QR'],
-pre:{'出發前 30–14 天':['確認護照效期、住宿訂單、航班與交通票券','確認 PokéPark 門票、QR code 和身份文件','確認信用卡、行動網路／eSIM 與手機漫遊','填寫 Visit Japan Web','日圓現金已備妄：家人留 10 萬日圓，兩人各 1 萬多'],'出發前 7 天':['查看成田、東京、河口湖天氣','確認河口湖紅線巴士、富士急行線與東橫INN接駁資訊','確認淺草想吃的晚餐店家營業時間（12/8 入住品川王子後前往）'],'12/5–12/6':['下載離線地圖、翻譯工具與交通 App','航班、住宿、N’EX、巴士、PokéPark QR 存手機並截圖','護照、票券、手機、錢包、行動電源放隨身包','12/5、12/6 晚上確認河口湖預報（決定 12/7 日出）']},
+const L={todo:['領取 N’EX 實體車票（2 張）','準備 Suica／西瓜卡','12/9 寶可夢樂園：組隊預約遊玩項目、帶護照實名入園'],
+pre:{'出發前 30–14 天':['確認護照效期、住宿訂單、航班與交通票券','確認 PokéPark 門票、QR code 和身份文件','確認信用卡、行動網路／eSIM 與手機漫遊','填寫 Visit Japan Web','日圓現金已備妄：家人留 10 萬日圓，兩人各 1 萬多'],'出發前 7 天':['查看成田、東京、河口湖天氣','確認河口湖紅線巴士、富士急行線與東橫INN接駁資訊','確認 Aqua Park 品川營業時間（12/8 視抵達時間與體力決定要不要去）'],'12/5–12/6':['下載離線地圖、翻譯工具與交通 App','航班、住宿、N’EX、巴士、PokéPark QR 存手機並截圖','護照、票券、手機、錢包、行動電源放隨身包','12/5、12/6 晚上確認河口湖預報（決定 12/7 日出）']},
 docs:['護照','航班訂位與登機資料','住宿訂單','N’EX 車票','新宿 → 河口湖高速巴士票','PokéPark 門票與身份文件','旅平險資料','信用卡與少量日圓現金'],
-pack:{'隨身行李（每人 10 kg）':['護照、手機、錢包、信用卡、行動電源','票券與 QR code','常用藥、口罩、衛生用品','一件保暖外層','小保溫袋 1 個（出發日餐點）','大保溫袋 1 個（旅途中需要時）'],'托運行李':['冬季衣物與鞋子','洗衣球','暖暖包','非必要液體與較重物品','回程伴手禮集中整理'],'冬季衣物（每人）':['羽絨外套 1 件','發熱衣 2 件','毛衣或刷毛中層 1–2 件','長褲 2 件、保暖內搭褲 1 件','防滑運動鞋 1 雙','厚襪（建議 3–4 雙，可用洗衣球洗）','手套、圍巾、毛帽 各 1','暖暖包（12/7 日出與 12/9 樂園多帶）','折傘或輕便雨衣'],'3C 與旅行用品':['手機充電線','日本插頭（A 型，跟台灣相同）','耳機','eSIM／網路','護唇膏、乳液（冬天乾燥）','環保購物袋','盥洗與保養用品','行李秤（確認去程託運 20 kg、隨身每人 10 kg）']},
-fin:['護照與票券','手機、充電線、行動電源','信用卡與日圓','航班、住宿、交通 QR code','PokéPark 門票與身份文件','冬季衣物、暖暖包、洗衣球','小、大保溫袋','eSIM／漫遊與離線地圖']};
-
+pack:{'A 托運：衣物':['刷毛貼身褲 1 件','薄款貼身機能褲 2 件','薄款機能長袖上衣 2 件','不厚的針織上衣 2 件','長裙 1 件','長褲 2 件，穿著輪替即可','薄羽絨外套 1 件','棉長外套 1 件，整趟主要穿同一件','免洗內褲 7–8 件','內衣 3 件','內裡有絨的保暖襪 2 雙','一般襪子 1 雙','睡衣 1 套','其中 1 雙襪子放隨身包，作為雨天備用'],'A 托運：鞋類與配件':['主要穿著的防滑好走鞋','備用鞋或室內拖鞋（有需要再帶）','薄圍巾','手套（怕冷再帶）','帽子（怕冷再帶）','髒衣袋','摺疊購物袋'],'A 托運：雨天與保暖用品':['雨傘','輕便雨衣或斗篷式雨披（視天氣準備）','暖暖包','洗衣球','小保溫袋 1 個','大保溫袋 1 個'],'A 托運：液體與其他用品':['洗髮、沐浴與保養用品的備品（飯店已有者可減量）','隱形眼鏡藥水備品','非必要液體與較重物品','回程伴手禮預留空間'],'B 隨身：護照、金錢與文件':['護照','航班訂位與登機資料','住宿訂單','N’EX 成田機場↔東京市區來回票','12/6 新宿 Busta → 河口湖高速巴士票','PokéPark KANTO Ace Trainer’s Pass QR code','Sedge Gym Show 相關資料','旅平險資料','日圓現金','信用卡與提款卡','護照影本或手機備份檔'],'B 隨身：旅途中立即會用到的物品':['摺傘','口罩','衛生紙、濕紙巾','小毛巾或手帕','小保溫袋與當日餐點','薄圍巾','暖暖包 1–2 個','備用襪子 1 雙','常用藥','垃圾袋或夾鏈袋'],'C 3C 與電器':['手機','手機充電線','手機充電器','行動電源','行動電源充電線','耳機','手錶與充電器（有使用再帶）','相機','相機電池與充電器（有使用再帶）','轉接頭（確認住宿插座後準備）','eSIM／漫遊啟用資料','離線地圖與翻譯工具','行李秤'],'D 衛生用品':['牙刷','牙膏','牙線或牙線棒','潔面用品','卸妝用品','化妝棉／棉花棒','衛生紙、濕紙巾','生理用品（有需要者）','酒精濕巾或乾洗手','小包衛生袋','隱形眼鏡、藥水與眼鏡盒（有使用者）','梳子或髮刷','髮圈、髮夾','吹風機（飯店有提供可不帶）','剃毛或修容用品（有需要者）'],'E 保養與化妝用品':['化妝水','乳液或乳霜','保濕護唇膏','護手霜','防曬乳','乾燥肌用保濕用品','化妝品基本用品','小容量分裝瓶','小鏡子（有需要再帶）'],'F 藥品與健康用品':['個人處方藥','常用止痛藥','腸胃藥','暈車藥','感冒藥','OK 繃','小型藥品收納袋','口罩備品']},
+fin:['已確認護照、航班與住宿資料','已將所有 QR code 截圖並保存在手機','已確認手機可使用 eSIM／漫遊','已確認行動電源在隨身行李','已確認雨傘與棉外套','已確認 3 雙襪子、內裡有絨襪與刷毛貼身褲','已確認洗衣球與髒衣袋','已確認托運行李重量','已確認隨身行李重量','已確認回程伴手禮預留空間']};
 const $=id=>document.getElementById(id);let cur=0;
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200)}
-
-// 房間代碼與雲端同步設定
-const urlParams=new URLSearchParams(location.search);
-let roomCode=(urlParams.get('room')||'FUJI-1206').toUpperCase();
-let db=null,auth=null,user=null,unsub=null,isRemoteUpdating=false;
-const appId=typeof __app_id!=='undefined'?__app_id:'kawaguchiko-tokyo-7d6n';
-
 const E=encodeURIComponent;function mapBtn(b){const u=b[3]==='u'?b[1]:b.length>2?'https://www.google.com/maps/dir/?api=1&origin='+E(b[1])+'&destination='+E(b[2])+'&travelmode=transit':'https://www.google.com/maps/search/?api=1&query='+E(b[1]);return `<a class="map${b[3]==='u'?' lk':''}" href="${esc(u)}" target="_blank" rel="noopener">${esc(b[0])}</a>`}
 function show(n,anim){cur=n;[...$('days').children].forEach((b,k)=>b.setAttribute('aria-selected',k==n));
 const x=D[n];$('dtitle').textContent=x.d+'（'+x.w+'）'+x.t;
 $('tl').innerHTML=(ED?edHtml(n):'')||itemsOf(n).map((r,k,A)=>`<li class="${r[3]?'must':''}${DN(n,k)?' done':''}"><button class="dn" data-d="${k}" aria-pressed="${!!DN(n,k)}" aria-label="標記達成"></button><div class="time">${rng(r,A[k+1])}</div><div class="what">${r[1]}</div>${r[2].map(k=>`<span class="tag ${T[k][1]}">${T[k][0]}</span>`).join('')}${r[3]?'<span class="tag t-must">必去</span>':''}${r[4]&&r[4].length?'<ul class="nl">'+r[4].map(n=>{const c=n[0],k=c==='!'?'im':c==='$'?'bu':c==='*'?'ea':'';return `<li class="${k}">${k?n.slice(1):n}</li>`}).join('')+'</ul>':''}${r[5]?'<div>'+r[5].map(mapBtn).join('')+'</div>':''}</li>`).join('');
 const tl=$('tl');tl.classList.remove('pop');if(anim){void tl.offsetWidth;tl.classList.add('pop')}if(ED)bindEd(n);else bindDn(n);renderPg(n);renderWx(n);renderFd(n);renderExp(n)}
 D.forEach((x,k)=>{const b=document.createElement('button');b.className='day';b.setAttribute('role','tab');b.innerHTML=`<small>${x.w}</small><b>${x.d.split('/')[1]}</b><small>12月</small>`;b.onclick=()=>{show(k,1);b.scrollIntoView({inline:'center',block:'nearest'})};$('days').appendChild(b)});
-
 const IC={
 bowl:'<path d="M6 24h36c0 10-8 17-18 17S6 34 6 24z" fill="#F2B8B2"/><path d="M12 24c0-6 4-10 4-10s4 4 4 10M22 24c0-7 4-12 4-12s4 5 4 10M32 24c0-5 3-8 3-8" fill="#F3E3A8"/>',
 don:'<path d="M6 24h36c0 10-8 17-18 17S6 34 6 24z" fill="#BCD9E0"/><ellipse cx="24" cy="23" rx="17" ry="6" fill="#FFFFFF"/><ellipse cx="17" cy="21" rx="7" ry="4" fill="#F2B8B2"/><ellipse cx="31" cy="21" rx="6" ry="4" fill="#F3E3A8"/>',
@@ -331,14 +269,13 @@ onigiri:'<path d="M24 8c-3 0-5 2-7 6L8 34c-1 4 1 6 5 6h22c4 0 6-2 5-6L31 14c-2-4
 const FD=[
 [['bowl','餺飥（山梨鄉土麵）','美食','河口湖站附近的晚餐'],['onigiri','飯糰、熱湯、茶','美食','抵達晚用便利商店補給']],
 [['bowl','餺飥不動 河口湖站前店','美食','備選：甲州餺飥小作'],['mochi','桔梗信玄餅','特產','山梨代表和菓子'],['cookie','FUJIYAMA COOKIE','特產','富士山造型餅乾'],['grape','甲州葡萄汁／葡萄酒','特產','酒放托運行李'],['bowl','餺飥乾麵','特產','最後一天再整理']],
-[['plate','淺草天婦羅／壽喜燒','美食','大黑家天婦羅、淺草今半或文字燒'],['bowl','淺草拉麵／居酒屋','美食','晚上營業較晚好安排'],['cake','人形燒・雷粔籹','特產','仲見世通經典伴手禮（17:30 前買）'],['cake','舟和芋羊羹','特產','淺草老字號地瓜甜點']],
-[['onigiri','皮卡丘飯糰屋・伊布咖啡廳','美食','附隨機餐盤與伊布家族拉花飲品（無現金）'],['cookie','初代 151 徽章＆禮物球盒','特產','一次買 10 顆徽章送純白禮物球展示盒'],['plate','卡比獸爆米花桶＆限定髮箍','特產','附寶可夢笛子，發燒友商店必搶'],['don','品川飯店壽司、天婦羅','美食','回品川後在飯店輕鬆吃晚餐']],
-[['don','豐洲千客萬來海鮮小吃（免預約）','美食','海鮮串燒、丸武玉子燒、鮪魚蓋飯小碗分食'],['cookie','Pokémon Store 東京灣店','特產','AQUA CiTY 3F 寶可夢官方商店限定周邊'],['bowl','台場拉麵國技館／金子半之助','美食','免預約排隊名店，還有 Kua Aina 漢堡與海景餐廳'],['cookie','UQ / GU / coca 三品牌血拚','特產','DiverCity 4F–5F 一站試穿買齊並辦退稅']],
-[['cookie','寶可夢中心 MEGA TOKYO','特產','太陽城 2F 最大旗艦店限定周邊與皮卡丘甜點'],['plate','利久牛舌／美登利壽司（免預約）','美食','太陽城 3F 人氣名店，現場候位免預約'],['bowl','無敵家／一蘭拉麵／炸牛排本村','美食','池袋東口免預約排隊美食與平價迴轉壽司'],['cookie','UQ・GU・唐吉訶德・扭蛋百貨','特產','太陽城 3,000 台扭蛋＋東口旗艦店退稅採買']],
+[['bowl','餺飥','美食','河口湖午餐'],['mochi','桔梗信玄餅','特產','最後伴手禮'],['cookie','FUJIYAMA COOKIE','特產','富士山造型餅乾'],['grape','甲州葡萄汁','特產','酒放托運']],
+[['plate','樂園內午餐','美食','不可帶外食，無現金'],['don','飯店壽司、天婦羅','美食','回品川後在飯店晚餐']],
+[['don','築地海鮮丼','美食','兩人分食，加熱茶'],['egg','玉子燒','美食','築地經典小吃'],['nori','海苔、昆布、柴魚片','特產','不需冷藏、好攜帶'],['plate','台場海景晚餐','美食','選能看彩虹大橋的店']],
+[['bun','中華街肉包、小籠包','美食','分食吃多種'],['cake','杏仁豆腐','美食','中華街點心'],['cookie','鳩サブレー','特產','橫濱經典餅乾'],['cookie','橫濱煉瓦','特產','紅磚倉庫周邊'],['plate','元町霧笛樓','美食','紀念日晚餐，需先預約']],
 [['cake','東京甜點伴手禮','特產','品川站一次買齊'],['onigiri','便當、飯糰','美食','午餐與機上補給']]];
-
 let FO={};try{FO=JSON.parse(localStorage.getItem('trip-fd')||'{}')}catch(e){}
-const sf=()=>{try{localStorage.setItem('trip-fd',JSON.stringify(FO))}catch(e){}syncPush()};
+const sf=()=>{try{localStorage.setItem('trip-fd',JSON.stringify(FO))}catch(e){}};
 const fdOf=n=>FO[n]||FD[n];
 const ownF=n=>(FO[n]=FO[n]||JSON.parse(JSON.stringify(FD[n])));
 const IN={bowl:'麵',don:'丼飯',egg:'玉子燒',bun:'包子',cookie:'餅乾',mochi:'和菓子',grape:'葡萄',cake:'甜點',plate:'餐廳',nori:'海苔',onigiri:'飯糰'};
@@ -351,220 +288,111 @@ $('fd').innerHTML=h;
 if(ED){$('fd').querySelectorAll('[data-ff]').forEach(el=>el.onchange=()=>{ownF(n)[+el.dataset.fk][+el.dataset.ff]=el.value;sf();if(el.dataset.ff==='0')renderFd(n)});
 $('fd').querySelectorAll('[data-fdel]').forEach(b=>b.onclick=()=>{ownF(n).splice(+b.dataset.fdel,1);sf();renderFd(n)});
 $('fdadd').onclick=()=>{ownF(n).push(['plate','新推薦','美食','','']);sf();renderFd(n)}}}
-
+const NT=[
+[['登機前看登機門與登機時間，不要只看起飛時間',1],['豆漿在安檢前喝完；鍋貼趁熱吃，備紙巾與小袋子'],['停車後記下區、樓層、車位並拍照'],['巴士上吃簡單不灑出的食物，避免泡麵、炸物、酒類'],['N’EX 若延誤，改搭同日後續班次'],['當晚不再安排遠程，便利商店與飯店早餐就好']],
+[['下雨、濃霧、強風、地面結冰，就取消日出改日間版',1],['日出方向：富士山在湖西南側，湖邊看到的是晨光照亮富士山，不是太陽從山後升起'],['清晨不要靠周遊巴士；爬新倉山先少穿一層，到展望台再加外套'],['手套、暖暖包放外套口袋；回室內先脫中層，避免流汗後更冷'],['被雲遮住最多等 30 分鐘，不要一直等'],['紅線塞車時遊船當備案，不要為趕船放棄午餐或安全']],
+[['飯店設施三選一就好，不要三項全塞'],['出發前確認設施當日營業時間與是否需預約'],['品川站高輪口步行約 2 分鐘到飯店'],['河口湖巴士可能塞車，所以今天不安排遠程景點']],
+[['兩人都要帶護照，Ace Trainer’s Pass QR 先存好',1],['禁帶：外食、酒精、瓶罐、行李箱、推車、自拍棒、腳架、無人機',1],['必帶：手機、行動電源、防滑運動鞋'],['10:45 後開官方 App 申請號碼牌'],['園內無現金；洗手間與補水在 15:15 前處理，再去道館秀']],
+[['築地 09:00 前以批發為主，09:00 後再慢慢逛'],['店家休息日不同，出發前逐店確認'],['不邊走邊吃，也不要帶行李箱進窄巷'],['不買需要長時間保冷的生鮮；食品伴手禮留到品川站一次買齊'],['築地加台場已是完整一天，不再硬塞淺草']],
+[['霧笛樓需先確認 12 月營業與預約',1],['中華街用分食點心式吃法，才吃得到不同口味'],['甜點最後集中買，不要一路提著走'],['不再安排澀谷，避免橫濱後過度奔波'],['港未來纜車看當日排隊，不列必要項目']],
+[['酒類放托運；餺飥乾麵和餅乾最後一天再整理',1],['成田報到安檢預留 17:00–18:00，依 Terminal 1／South Wing 指示'],['設施以當日營業時間為準，退房後行李先寄放'],['最後半天不再跑遠，回飯店公共區域休息即可']]];
+function renderNt(n){$('nt').innerHTML='<h3 class="daytitle">📝 小提醒</h3><ul>'+NT[n].map(t=>`<li class="${t[1]?'im':''}">${t[0]}</li>`).join('')+'</ul><p class="note">紅點是特別重要的提醒</p>'}
 let ED=false,EO={};try{EO=JSON.parse(localStorage.getItem('trip-edit')||'{}')}catch(e){}
-const se=()=>{try{localStorage.setItem('trip-edit',JSON.stringify(EO))}catch(e){}syncPush()};
+const se=()=>{try{localStorage.setItem('trip-edit',JSON.stringify(EO))}catch(e){}};
 const mapLine=b=>b[3]==='u'?b[0]+'|'+b[1]:b.length>2?b[0]+'|'+b[1]+'>'+b[2]:b[0]+'|'+b[1];
 const parseMap=t=>{const i=t.indexOf('|');if(i<0)return null;const l=t.slice(0,i).trim(),c=t.slice(i+1).trim();if(!l||!c)return null;if(okUrl(c))return[l,c,null,'u'];if(c.includes('>')){const q=c.split('>').map(x=>x.trim());return q[0]&&q[1]?[l,q[0],q[1]]:null}return[l,c]};
 const itemsOf=n=>EO[n]||D[n].i;
 const own=n=>(EO[n]=EO[n]||JSON.parse(JSON.stringify(D[n].i)));
-function edHtml(n){return '<li class="ed"><p class="note">提醒每行一則；開頭 ! 是重要、$ 是買、* 是吃。地圖與連結每行一則：名稱|地點、名稱|起點>終點（大眾運輸路線）、名稱|網址（教學、部落格）。</p></li>'+itemsOf(n).map((r,k)=>`<li class="ed"><input class="xin" data-k="${k}" data-f="0" value="${esc(r[0])}" aria-label="時間"><textarea class="xin" rows="2" data-k="${k}" data-f="1" aria-label="行程內容">${esc(r[1])}</textarea><textarea class="xin" rows="3" data-k="${k}" data-f="4" placeholder="提醒，每行一則" aria-label="提醒">${esc((r[4]||[]).join('\n'))}</textarea><textarea class="xin" rows="3" data-k="${k}" data-f="5" placeholder="地圖與連結，每行一則" aria-label="地圖與連結">${esc((r[5]||[]).map(mapLine).join('\n'))}</textarea><button class="del" data-del="${k}" aria-label="刪除此行程">✕</button></li>`).join('')+'<li class="ed"><button class="btn" id="edadd">＋ 新增行程</button><button class="btn" id="edrst" style="background:var(--coral)">還原本日預設</button></li>'}
+function edHtml(n){return '<li class="ed"><p class="note">提醒每行一則；開頭 ! 是重要、$ 是買、* 是吃。地圖與連結每行一則：名稱|地點、名稱|起點>終點（大眾運輸路線）、名稱|網址（教學、部落格）。修改只存在這支手機的瀏覽器。</p></li>'+itemsOf(n).map((r,k)=>`<li class="ed"><input class="xin" data-k="${k}" data-f="0" value="${esc(r[0])}" aria-label="時間"><textarea class="xin" rows="2" data-k="${k}" data-f="1" aria-label="行程內容">${esc(r[1])}</textarea><textarea class="xin" rows="3" data-k="${k}" data-f="4" placeholder="提醒，每行一則" aria-label="提醒">${esc((r[4]||[]).join('\n'))}</textarea><textarea class="xin" rows="3" data-k="${k}" data-f="5" placeholder="地圖與連結，每行一則" aria-label="地圖與連結">${esc((r[5]||[]).map(mapLine).join('\n'))}</textarea><button class="del" data-del="${k}" aria-label="刪除此行程">✕</button></li>`).join('')+'<li class="ed"><button class="btn" id="edadd">＋ 新增行程</button><button class="btn" id="edrst" style="background:var(--coral)">還原本日預設</button></li>'}
 function bindEd(n){const tl=$('tl');
 tl.querySelectorAll('[data-f]').forEach(el=>el.onchange=()=>{const r=own(n)[+el.dataset.k],f=+el.dataset.f;if(f===4)r[4]=el.value.split('\n').map(t=>t.trim()).filter(Boolean);else if(f===5)r[5]=el.value.split('\n').map(parseMap).filter(Boolean);else r[f]=el.value;se()});
 tl.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{own(n).splice(+b.dataset.del,1);se();show(n,0)});
 $('edadd').onclick=()=>{own(n).push(['時間','新行程',['walk'],0,[]]);se();show(n,0)};
 $('edrst').onclick=()=>{delete EO[n];se();show(n,0)}}
 $('edtog').onclick=()=>{ED=!ED;$('edtog').textContent=ED?'✅ 完成編輯':'✏️ 編輯行程';show(cur,0)};
-
 let DO={};try{DO=JSON.parse(localStorage.getItem('trip-done')||'{}')}catch(e){}
-const sd=()=>{try{localStorage.setItem('trip-done',JSON.stringify(DO))}catch(e){}syncPush()};
+const sd=()=>{try{localStorage.setItem('trip-done',JSON.stringify(DO))}catch(e){}};
 const DN=(n,k)=>(DO[n]||{})[k];
 const TM=/^\d\d:\d\d$/;
 const rng=(r,nx)=>TM.test(r[0])&&nx&&TM.test(nx[0])?r[0]+' → '+nx[0]:r[0];
 function renderPg(n){if(ED){$('pg').innerHTML='';return}const c=itemsOf(n).length,d=Object.keys(DO[n]||{}).filter(k=>DO[n][k]&&+k<c).length,p=c?Math.round(d/c*100):0;
 $('pg').innerHTML=`<div class="pg"><div class="pgt"><b>🛤️ 今日進度</b><span>${d} / ${c} 達成</span></div><div class="trk"><i style="width:${p}%"></i><span class="car" style="left:${p}%">🚃</span></div>${c&&d===c?'<p class="win">🎉 今天的路走完了，辛苦啦！</p>':''}</div>`}
 function bindDn(n){$('tl').querySelectorAll('.dn').forEach(b=>b.onclick=()=>{const k=+b.dataset.d;DO[n]=DO[n]||{};DO[n][k]=!DO[n][k];sd();b.setAttribute('aria-pressed',!!DO[n][k]);b.parentElement.classList.toggle('done',!!DO[n][k]);renderPg(n)})}
-
 const V=['home','trip','lists','cost'];
 function route(){let h=location.hash.slice(1);if(!V.includes(h))h='home';V.forEach(v=>$('v-'+v).classList.toggle('on',v===h));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));window.scrollTo(0,0)}
 addEventListener('hashchange',route);
-
 const CL={kawa:{n:'河口湖',r:'約 -3～8°C',tip:'發熱衣＋毛衣＋防風厚外套，手套、圍巾、毛帽要帶；早晚可能低於 0°C，地面易結冰，鞋底要防滑。'},tok:{n:'東京',r:'約 4～12°C',tip:'洋蔥式穿法：發熱衣＋針織＋大衣，室內暖氣強要好穿脫；圍巾、手套備著。'}};
 const WD=[['kawa'],['kawa'],['kawa','tok'],['tok'],['tok'],['tok'],['tok']];
-const DX={1:'日出前湖邊體感約 -3～-6°C：三層穿法＋防風羽絨＋暖暖包。12/5、12/6 晚上各看一次預報。',2:'傍晚前往淺草、隅田川河畔風較涼，圍巾與手套記得帶著。',3:'讀賣樂園在郊外丘陵，比市區冷，多帶一件。',4:'台場靠東京灣海邊風大，圍巾和防風外套要帶著；逛 DiverCity 室內暖氣強，洋蔥式穿法最好試穿衣服。',5:'太陽城與 UNIQLO 旗艦店室內暖氣強，建議洋蔥式好穿脫；別忘了帶護照辦理退稅。'};
-const FC=[null,null,null,null,null,null,null];
+const DX={1:'12/7 河口湖降雨機率高：早上看雨雲雷達，雨停的空檔再出門。',3:'讀賣樂園在郊外丘陵，比市區冷，多帶一件。',5:'橫濱海邊風大，圍巾要帶。'};
+const FC=[
+{w:'曇一時雨（降水機率 70%）',r:[['河口湖','最高 18°C／最低 5°C'],['時段','03時 8°C・09時 13°C 小雨・15時 17°C・18時 14°C・21時 12°C']],f:'預期低：陰有雨，富士山多半被雲遮住',d:'白天 13–17°C 比預期暖，晚上降到 12°C：發熱衣＋薄毛衣＋防水外套，羽絨放行李；手套圍巾放包包備用',b:['抵達 16:20 後只有短程移動，雨天不影響','晚餐就近吃，Ogino 超市是室內，可放心逛','雨具放隨身包最上層，行李箱套防水套']},
+{w:'雨時々曇（降水機率 80%）',r:[['河口湖','最高 13°C／最低 7°C']],f:'預期低：下雨，看不到富士山的機率高',d:'清晨約 7°C、白天 13°C 又濕：發熱衣＋毛衣＋防水外套＋防滑鞋，帽子手套，備暖暖包；背包套防水',b:['取消 06:00 日出，睡飽再出門','早上先看雨雲雷達，雨停的空檔再去新倉山，石階濕滑慢走','雨一直不停就改室內：河口湖音樂與森林美術館、久保田一竹美術館、河口湖自然生活館（營業日與時間先確認）','午餐餺飥當室內行程，之後咖啡廳休息','楓葉迴廊、大石公園與天晴號都是戶外行程，雨小或停了才去，不要硬排']},
+{w:'曇一時雨（降水機率 70%）',r:[['河口湖','最高 16°C／最低 7°C'],['東京','最高 17°C／最低 11°C']],f:'上午預期低，下午較高（你當天確認的）',d:'早上河口湖約 7°C，下午東京 17°C：穿脫方便的洋蔥式，到東京脫掉中層或外套',b:['雨大就改室內：咖啡廳、Forest Mall，等下午放晴再去大石公園','富士山看不到也不要硬等，回程巴士以車票為準']},
+{w:'曇一時雨（降水機率 50–60%）',r:[['東京','最高約 14°C／最低約 9–10°C'],['讀賣樂園','在丘陵上，比市區略冷']],d:'發熱衣＋毛衣＋防水外套，雨衣比傘方便，防滑鞋，手機防水袋；多帶一件薄外套',b:['票券只限 12/9 當天，無法改期，雨天也要去，所以先備好雨衣','戶外設施雨天可能暫停，到園後看官方 App 公告','午餐、商店、休息安排在室內，戶外活動避開雨最大的時段','草紗鎮道館秀 16:30 照排，先看 App 是否調整']},
+{w:'曇一時雨（降水機率 60–70%）',r:[['東京','最高約 13°C／最低約 8°C（別家預報更冷，約 9°C）']],d:'整趟最濕冷（約 8–13°C）：發熱衣＋毛衣＋防水外套＋薄羽絨，防水或防滑鞋，帽子手套；台場、築地風大',b:['築地縮短成吃海鮮丼和玉子燒，逛完就走','台場以室內為主：AQUA CiTY、DECKS、DiverCity 之間可室內移動','雨太大就提早回品川，用飯店水族館或電影院','彩虹大橋夜景看天氣，雨霧多就不勉強']},
+{w:'曇り（降水機率 30–40%）',r:[['橫濱','最高 13–14°C／最低 7–8°C']],d:'發熱衣＋毛衣＋防風外套，圍巾；橫濱海邊風大',b:['這幾天最穩的一天，照原定計畫走','若突然下雨：紅磚倉庫室內店、中華街店內、MARK IS／Queen’s Square 室內商場']},
+{w:'曇り（降水機率 30–80%，各家預報分歧）',r:[['東京','最高 10–12°C／最低約 7°C']],d:'防水外套＋毛衣；行李箱套防水套，機場內較暖，外套好穿脫',b:['最後半天以室內為主：品川王子設施、品川站購物','15:15 前提早出發去搭 N’EX，雨天路面與電車較慢','成田機場全程室內，不怕雨']}];
+const FSRC='資料：Yahoo!天気、tenki.jp、日本氣象廳預報整理（12/4–12/5 發表）。預報會變動，出發前一晚再看一次。';
+const IB={1:[
+{n:'河口湖美術館',t:'富士山畫作與攝影，室內為主，約 1–2 小時',h:'9:30–17:00（最終入館 16:30），週二休，12/7 週一有開；展期到 12/20',c:'約 ¥800',q:'河口湖美術館'},
+{n:'富士山世界遺產中心',t:'介紹富士山歷史與登拜，免費，約 1 小時，適合看不到山的日子',h:'12 月 9:00–16:30，北館無休',c:'免費',q:'富士山世界遺產センター 河口湖'},
+{n:'河口湖音樂與森林美術館',t:'自動演奏樂器、歐風建築與庭園，室內外，約 2–3 小時',h:'約 10:00–17:30，不同資料寫的休館日不一致，請先確認',c:'約 ¥1,500',q:'河口湖音楽と森の美術館'},
+{n:'久保田一竹美術館',t:'和服藝術加日式庭園，室內外，約 1.5–2 小時',h:'營業日與時間請先確認',c:'需門票',q:'久保田一竹美術館'},
+{n:'Forest Mall 富士河口湖',t:'大型商場，吃飯、逛街、買伴手禮，約 2–4 小時',h:'營業時間請先確認',c:'逛街免費',q:'フォレストモール富士河口湖'},
+{n:'河口湖手作體驗（河口湖クラフトパーク）',t:'玻璃、陶藝等手作，視體驗項目而定',h:'約 9:30–17:00，體驗項目請先確認',c:'依體驗而定',q:'河口湖クラフトパーク'}]};
+const ibHtml=n=>IB[n]?'<b>🏛️ 室內備案景點（可選）</b>'+IB[n].map(x=>`<div class="ft" style="text-align:left;margin:8px 0"><b>${x.n}</b><small>${x.t}</small><small>🕘 ${x.h}</small><small>💴 ${x.c}</small>${mapBtn(['📍 地圖',x.q])}</div>`).join('')+'<p class="note">營業時間與休館日是查到的參考資料，冬季可能不同，出發前請看官網。</p>':'';
 function renderWx(n){const f=FC[n];let h='<h3 class="daytitle">☁️ 天氣與穿搭</h3>';
-h+=f?`<div class="r2"><b>預報</b><span>${f.w}・${f.t}・降雨 ${f.p}</span></div>`:'<div class="r2"><b>預報</b><span>尚未開放，出發前一週更新</span></div>';
-WD[n].forEach(k=>{const c=CL[k];h+=`<div class="r2"><b>${c.n}</b><span>12 月平均 ${c.r}</span></div><p class="note">👕 ${c.tip}</p>`});
-if(DX[n])h+=`<p class="note">📍 ${DX[n]}</p>`;
+if(f){h+=`<div class="r2"><b>天氣</b><span>${f.w}</span></div>`+f.r.map(r=>`<div class="r2"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')+(f.f?`<div class="r2"><b>🗻 能見度</b><span>${f.f}</span></div>`:'')+`<p class="note">👕 ${f.d}</p><b>☔ 雨天備案</b><ul class="nl">${f.b.map(t=>`<li>${t}</li>`).join('')}</ul>${ibHtml(n)}<p class="note">${FSRC}</p>`}
+else h+='<div class="r2"><b>預報</b><span>尚未取得</span></div>';
 if(WD[n].includes('kawa'))h+='<p class="note">🗻 <a href="https://fuji-san.info/zh-tw/index.html" target="_blank" rel="noopener">富士山能見度指數</a>：看北側，上午、下午分開看</p>';
 $('wx').innerHTML=h}
-
 const P=['君','豪'];const M=['現金','信用卡','西瓜卡','PayPay'],C=['餐費','購物','交通','門票','其他'];
 let X={};try{X=JSON.parse(localStorage.getItem('trip-exp')||'{}')}catch(e){}
-const sv=()=>{try{localStorage.setItem('trip-exp',JSON.stringify(X))}catch(e){}syncPush()};
-let RT={};try{RT=JSON.parse(localStorage.getItem('trip-rate')||'{}')}catch(e){}
-const sr=()=>{try{localStorage.setItem('trip-rate',JSON.stringify(RT))}catch(e){}syncPush()};
+const sv=()=>{try{localStorage.setItem('trip-exp',JSON.stringify(X))}catch(e){}};
+let RT={};try{RT=JSON.parse(localStorage.getItem('trip-rate')||'{}')}catch(e){}const sr=()=>{try{localStorage.setItem('trip-rate',JSON.stringify(RT))}catch(e){}};
+const yen=v=>'¥'+Math.round(v).toLocaleString('en-US');
 const mny=(v,u)=>(u==='TWD'?'NT$':'¥')+Math.round(v).toLocaleString('en-US');const cs=l=>{const o={JPY:0,TWD:0};l.forEach(e=>{o[e.u==='TWD'?'TWD':'JPY']+=e.a});return o};const ft=o=>{const r=[];if(o.JPY||!o.TWD)r.push(mny(o.JPY,'JPY'));if(o.TWD)r.push(mny(o.TWD,'TWD'));return r.join(' ＋ ')};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function renderExp(n){const L=X[n]||[];const tot=cs(L);const rt=RT[n]||'';const cv=rt>0?'折合約 NT$'+Math.round(tot.JPY*rt+tot.TWD).toLocaleString('en-US'):'填入今日匯率，就會折合台幣';const opt=a=>a.map(v=>`<option>${v}</option>`).join('');
-$('exp').innerHTML=`<h3 class="daytitle">💴 今日花費</h3><div class="r2"><b>今日匯率</b><span>1 日圓 ＝ <input class="xin" id="xr" type="number" step="0.0001" inputmode="decimal" style="width:92px;display:inline-block;margin:0 4px" value="${rt}" placeholder="0.21"> 台幣</span></div><p class="note"><a href="https://rate.bot.com.tw/xrt?Lang=zh-TW" target="_blank" rel="noopener" style="color:var(--ink)">查台灣銀行牌告匯率</a>，填你當天換匯或刷卡的匯率。</p><div class="xrow"><input class="xin" id="xa" type="number" inputmode="decimal" placeholder="金額"><select class="xin" id="xu" aria-label="幣別"><option value="JPY">日圓 ¥</option><option value="TWD">台幣 NT$</option></select></div><div class="xrow"><select class="xin" id="xm" aria-label="付款方式">${opt(M)}</select><select class="xin" id="xc" aria-label="類別">${opt(C)}</select></div><p class="note" style="margin:0 0 4px">誰付款</p><select class="xin" id="xp" aria-label="誰付款">${opt(P)}</select><input class="xin" id="xi" placeholder="品項（例如：拉麵）"><button class="btn" id="xadd">新增一筆</button>`+L.map((e,k)=>`<div class="r2"><span>${e.c}・${esc(e.i)||'未填'}<br><small>${e.m}${e.p?'・'+e.p+'付':''}</small></span><span>${mny(e.a,e.u)} <button class="del" data-k="${k}" aria-label="刪除">✕</button></span></div>`).join('')+`<div class="tot2"><b>今日合計</b><b>${ft(tot)}</b></div><p class="note">${cv}</p>`;
-$('xadd').onclick=()=>{const a=parseFloat($('xa').value);if(!(a>0)){$('xa').focus();return}(X[n]=X[n]||[]).push({a,u:$('xu').value,m:$('xm').value,p:$('xp').value,c:$('xc').value,i:$('xi').value.trim()});sv();renderExp(n);renderSum()};
+$('exp').innerHTML=`<h3 class="daytitle">💴 今日花費</h3><div class="r2"><b>今日匯率</b><span>1 日圓 ＝ <input class="xin" id="xr" type="number" step="0.0001" inputmode="decimal" style="width:92px;display:inline-block;margin:0 4px" value="${rt}" placeholder="0.21"> 台幣</span></div><p class="note"><a href="https://rate.bot.com.tw/xrt?Lang=zh-TW" target="_blank" rel="noopener" style="color:var(--ink)">查台灣銀行牌告匯率</a>，填你當天換匯或刷卡的匯率。</p><div class="xrow"><input class="xin" id="xa" type="number" inputmode="decimal" placeholder="金額"><select class="xin" id="xu" aria-label="幣別"><option value="JPY">日圓 ¥</option><option value="TWD">台幣 NT$</option></select></div><div class="xrow"><select class="xin" id="xm" aria-label="付款方式">${opt(M)}</select><select class="xin" id="xc" aria-label="類別">${opt(C)}</select></div><p class="note" style="margin:0 0 4px">誰付款</p><select class="xin" id="xp" aria-label="誰付款">${opt(P)}</select><p class="note" style="margin:0 0 4px">這筆是誰的</p><select class="xin" id="xs" aria-label="分攤">${opt(['共用',...P.map(v=>v+'個人')])}</select><input class="xin" id="xi" placeholder="品項（例如：拉麵）"><button class="btn" id="xadd">新增一筆</button>`+L.map((e,k)=>`<div class="r2"><span>${e.c}・${esc(e.i)||'未填'}<br><small>${e.m}${e.p?'・'+e.p+'付':''}・${e.s||'共用'}</small></span><span>${mny(e.a,e.u)} <button class="del" data-k="${k}" aria-label="刪除">✕</button></span></div>`).join('')+`<div class="tot2"><b>今日合計</b><b>${ft(tot)}</b></div><p class="note">${cv}</p>`;
+$('xadd').onclick=()=>{const a=parseFloat($('xa').value);if(!(a>0)){$('xa').focus();return}(X[n]=X[n]||[]).push({a,u:$('xu').value,m:$('xm').value,p:$('xp').value,s:$('xs').value,c:$('xc').value,i:$('xi').value.trim()});sv();renderExp(n);renderSum()};
 $('xr').onchange=()=>{RT[n]=parseFloat($('xr').value)||'';sr();renderExp(n)};
 document.querySelectorAll('#exp .del').forEach(b=>b.onclick=()=>{X[n].splice(+b.dataset.k,1);sv();renderExp(n);renderSum()})}
-function renderSum(){const all=Object.values(X).flat();const g=f=>{const o={};all.forEach(e=>{const k=e[f]||'未標';(o[k]=o[k]||[]).push(e)});return o};
+function settleHtml(){let h='';
+['JPY','TWD'].forEach(c=>{const paid={},cost={};P.forEach(q=>{paid[q]=0;cost[q]=0});let skip=0,any=false;
+const add=(a,p,s)=>{if(!(a>0))return;any=true;if(!P.includes(p)){skip++;return}paid[p]+=a;const q=(s||'共用').replace('個人','');if(P.includes(q))cost[q]+=a;else P.forEach(x=>{cost[x]+=a/2})};
+Object.values(X).flat().forEach(e=>{if((e.u==='TWD'?'TWD':'JPY')===c)add(e.a,e.p,e.s)});
+if(c==='TWD')B.forEach(b=>add(+b.a||0,b.p,b.s));
+if(!any)return;const bal=paid[P[0]]-cost[P[0]],z=Math.abs(bal)<1;
+h+=`<div class="r"><span>${c==='JPY'?'日圓':'台幣'}：${P.map(q=>q+'付 '+mny(paid[q],c)+'、應分攤 '+mny(cost[q],c)).join('；')}</span></div><div class="tot2"><b>${z?'互不相欠':(bal>0?P[1]+' 要給 '+P[0]:P[0]+' 要給 '+P[1])}</b><b>${z?'':mny(Math.abs(bal),c)}</b></div>${skip?`<p class="note">有 ${skip} 筆沒標付款人，未計入</p>`:''}`});
+return h?'<p class="note" style="margin-top:12px">分攤結算（共用平分，個人各自負擔）</p>'+h:''}
+function renderSum(){const all=Object.values(X).flat();const g=f=>{const o={};all.forEach(e=>{const k=e[f]||(f==='s'?'共用':'未標');(o[k]=o[k]||[]).push(e)});return o};
 const miss=Object.keys(X).some(d=>cs(X[d]).JPY>0&&!(RT[d]>0));const twd=Object.keys(X).reduce((a,d)=>{const c=cs(X[d]);return a+c.TWD+(RT[d]>0?c.JPY*RT[d]:0)},0);
 const row=o=>Object.keys(o).map(k=>`<div class="r"><span>${k}</span><span>${ft(cs(o[k]))}</span></div>`).join('')||'<p class="note">還沒有紀錄</p>';
-$('sum').innerHTML=`<p class="note">依付款方式</p>${row(g('m'))}<p class="note" style="margin-top:10px">依類別</p>${row(g('c'))}<p class="note" style="margin-top:10px">依誰付款</p>${row(g('p'))}<div class="tot"><b>旅途合計</b><b>${ft(cs(all))}</b></div><p class="note" style="margin-top:6px">折合台幣約 NT$${Math.round(twd).toLocaleString('en-US')}（依各日匯率${miss?'；有日圓花費未填匯率，未計入':''}）</p><p class="note" style="margin-top:8px">日圓和台幣分開統計，不換算。開啟同一分享連結時，會自動與旅伴同步！</p>`}
-
+$('sum').innerHTML=`<p class="note">依付款方式</p>${row(g('m'))}<p class="note" style="margin-top:10px">依類別</p>${row(g('c'))}<p class="note" style="margin-top:10px">依誰付款</p>${row(g('p'))}<p class="note" style="margin-top:10px">依分攤</p>${row(g('s'))}<div class="tot"><b>旅途合計</b><b>${ft(cs(all))}</b></div><p class="note" style="margin-top:6px">折合台幣約 NT$${Math.round(twd).toLocaleString('en-US')}（依各日匯率${miss?'；有日圓花費未填匯率，未計入':''}）</p>${settleHtml()}<p class="note" style="margin-top:8px">日圓和台幣分開統計，不換算。紀錄只存在這支手機的瀏覽器，不會和旅伴同步。</p>`}
 const BD=[['機票＋品川王子 4 晚',46600],['河口湖東橫INN 2 晚',5642],['富士急巴士 ×2',874],['N’EX 來回票 ×2',0],['寶可夢樂園通行證 ×2',5699]];
 let B;try{B=JSON.parse(localStorage.getItem('trip-book')||'null')}catch(e){}
 if(!Array.isArray(B))B=BD.map(b=>({n:b[0],a:b[1],p:''}));
-const sb=()=>{try{localStorage.setItem('trip-book',JSON.stringify(B))}catch(e){}syncPush()};
+const sb=()=>{try{localStorage.setItem('trip-book',JSON.stringify(B))}catch(e){}};
 function renderBk(){const tp={};B.forEach(b=>{const k=b.p||'未登記';tp[k]=(tp[k]||0)+(+b.a||0)});
-$('bk').innerHTML='<p class="note">金額單位 TWD，日幣項目請換算後填。</p>'+B.map((b,k)=>`<div class="r2" style="flex-wrap:wrap"><span style="flex:1 1 100%">${esc(b.n)}</span><input class="xin" style="flex:1;margin:0" type="number" inputmode="numeric" data-k="${k}" data-f="a" value="${b.a||''}" placeholder="TWD"><select class="xin" style="flex:1;margin:0" data-k="${k}" data-f="p"><option value="">誰付？</option>${P.map(v=>`<option${b.p===v?' selected':''}>${v}</option>`).join('')}</select></div>`).join('')+'<p class="note" style="margin-top:10px">新增項目</p><input class="xin" id="bn" placeholder="名稱（例如：Suica 儲值）"><button class="btn" id="badd">新增項目</button>'+Object.keys(tp).map(k=>`<div class="r2"><b>${k}</b><span>TWD ${Math.round(tp[k]).toLocaleString('en-US')}</span></div>`).join('');
+$('bk').innerHTML='<p class="note">金額單位 TWD，日幣項目請換算後填。</p>'+B.map((b,k)=>`<div class="r2" style="flex-wrap:wrap"><span style="flex:1 1 100%">${esc(b.n)}</span><input class="xin" style="flex:1;margin:0" type="number" inputmode="numeric" data-k="${k}" data-f="a" value="${b.a||''}" placeholder="TWD"><select class="xin" style="flex:1;margin:0" data-k="${k}" data-f="p"><option value="">誰付？</option>${P.map(v=>`<option${b.p===v?' selected':''}>${v}</option>`).join('')}</select><select class="xin" style="flex:1;margin:0" data-k="${k}" data-f="s">${['共用',...P.map(v=>v+'個人')].map(v=>`<option${(b.s||'共用')===v?' selected':''}>${v}</option>`).join('')}</select></div>`).join('')+'<p class="note" style="margin-top:10px">新增項目</p><input class="xin" id="bn" placeholder="名稱（例如：Suica 儲值）"><button class="btn" id="badd">新增項目</button>'+Object.keys(tp).map(k=>`<div class="r2"><b>${k}</b><span>TWD ${Math.round(tp[k]).toLocaleString('en-US')}</span></div>`).join('');
 document.querySelectorAll('#bk [data-k]').forEach(el=>el.onchange=()=>{const b=B[+el.dataset.k];b[el.dataset.f]=el.dataset.f==='a'?(parseFloat(el.value)||0):el.value;sb();renderBk()});
 $('badd').onclick=()=>{const n=$('bn').value.trim();if(!n)return;B.push({n,a:0,p:''});sb();renderBk()}}
-
+function renderBu(){$('bu').innerHTML='<button class="btn" id="bx">產生備份文字</button><textarea class="xin" id="bt" rows="4" placeholder="備份文字會出現在這裡；要還原就貼上後按下方按鈕"></textarea><button class="btn" id="bi" style="background:var(--sky)">從文字還原</button><p class="note">換手機或清除瀏覽器資料前，先產生備份並傳給自己，例如 LINE 記事本。</p>';
+$('bx').onclick=()=>{$('bt').value=JSON.stringify({exp:X,book:B,edit:EO,fd:FO,done:DO,rt:RT});$('bt').select();try{navigator.clipboard.writeText($('bt').value)}catch(e){}};
+$('bi').onclick=()=>{try{const d=JSON.parse($('bt').value);if(d.exp&&Array.isArray(d.book)){X=d.exp;B=d.book;EO=d.edit||{};se();FO=d.fd||{};sf();DO=d.done||{};sd();RT=d.rt||{};sr();sv();sb();show(cur,0);renderSum();renderBk();$('bt').value=''}else throw 0}catch(e){$('bt').value='';$('bt').placeholder='備份文字格式不正確'}}}
+renderSum();renderBk();renderBu();route();
+show(0,0);
 let S={};try{S=JSON.parse(localStorage.getItem('trip-chk')||'{}')}catch(e){}
-function renderAllLists(){
-  list('todo',L.todo);list('pre',L.pre);list('pack',L.pack);list('docs',L.docs);list('fin',L.fin);
-}
 function list(id,items){const el=$(id);const sec=Array.isArray(items)?{'':items}:items;let h='';
 for(const g in sec){if(g)h+=`<div class="grp">${g}</div>`;sec[g].forEach((t,k)=>{const key=id+g+k;h+=`<label class="chk"><input type="checkbox" data-k="${key}" ${S[key]?'checked':''}><span>${t}</span></label>`})}
 el.innerHTML=`<div class="bar"><i></i></div>`+h;
 const upd=()=>{const c=[...el.querySelectorAll('input')];el.querySelector('i').style.width=(100*c.filter(i=>i.checked).length/c.length)+'%'};
-el.onchange=e=>{if(e.target.dataset.k){S[e.target.dataset.k]=e.target.checked;try{localStorage.setItem('trip-chk',JSON.stringify(S))}catch(_){}upd();syncPush()}};upd()}
-
-function renderBu(){$('bu').innerHTML='<button class="btn" id="bx">產生備份文字</button><textarea class="xin" id="bt" rows="4" placeholder="備份文字會出現在這裡；要還原就貼上後按下方按鈕"></textarea><button class="btn" id="bi" style="background:var(--sky)">從文字還原</button><p class="note">換手機或清除瀏覽器資料前，先產生備份並傳給自己，例如 LINE 記事本。</p>';
-$('bx').onclick=()=>{$('bt').value=JSON.stringify({exp:X,book:B,edit:EO,fd:FO,done:DO,rt:RT,chk:S});$('bt').select();try{document.execCommand('copy');toast('已複製備份文字')}catch(e){}};
-$('bi').onclick=()=>{try{const d=JSON.parse($('bt').value);if(d.exp&&Array.isArray(d.book)){X=d.exp;B=d.book;EO=d.edit||{};FO=d.fd||{};DO=d.done||{};RT=d.rt||{};S=d.chk||S;try{localStorage.setItem('trip-edit',JSON.stringify(EO));localStorage.setItem('trip-fd',JSON.stringify(FO));localStorage.setItem('trip-done',JSON.stringify(DO));localStorage.setItem('trip-rate',JSON.stringify(RT));localStorage.setItem('trip-exp',JSON.stringify(X));localStorage.setItem('trip-book',JSON.stringify(B));localStorage.setItem('trip-chk',JSON.stringify(S))}catch(e){}show(cur,0);renderSum();renderBk();renderAllLists();syncPush();$('bt').value='';toast('已成功還原！')}else throw 0}catch(e){$('bt').value='';$('bt').placeholder='備份文字格式不正確'}}}
-
-// 雲端同步推送與接收
-let fsMod=null;
-async function syncPush(){
-  if(isRemoteUpdating||!db||!user||!fsMod)return;
-  try{
-    const ref=fsMod.doc(db,'artifacts',appId,'public','data','trips',roomCode);
-    await fsMod.setDoc(ref,{exp:X,book:B,edit:EO,fd:FO,done:DO,rt:RT,chk:S,updatedAt:Date.now()});
-  }catch(e){console.warn('雲端寫入略過',e)}
-}
-
-async function connectRoom(code){
-  roomCode=code;
-  $('roomCodeText').textContent=roomCode;
-  const newUrl=location.pathname+'?room='+encodeURIComponent(roomCode);
-  try{history.replaceState(null,'',newUrl)}catch(e){}
-  if(!db||!user||!fsMod){
-    $('syncText').textContent=`房間 ${roomCode}（本機模式）`;
-    return;
-  }
-  if(unsub)unsub();
-  const ref=fsMod.doc(db,'artifacts',appId,'public','data','trips',roomCode);
-  try{
-    const snap=await fsMod.getDoc(ref);
-    if(!snap.exists()){
-      await fsMod.setDoc(ref,{exp:X,book:B,edit:EO,fd:FO,done:DO,rt:RT,chk:S,updatedAt:Date.now()});
-    }
-  }catch(e){}
-  unsub=fsMod.onSnapshot(ref,(snap)=>{
-    if(!snap.exists())return;
-    const d=snap.data();
-    isRemoteUpdating=true;
-    X=d.exp||{};B=Array.isArray(d.book)?d.book:B;EO=d.edit||{};FO=d.fd||{};DO=d.done||{};RT=d.rt||{};S=d.chk||{};
-    show(cur,0);renderSum();renderBk();renderAllLists();
-    $('syncText').textContent=`房間 ${roomCode} 已與旅伴同步`;
-    isRemoteUpdating=false;
-  },()=>{
-    $('syncText').textContent=`房間 ${roomCode}（離線暫存）`;
-  });
-}
-
-async function initSync(){
-  try{
-    if(typeof __firebase_config==='undefined')throw new Error('no-cfg');
-    const [appMod,authMod,firestoreMod]=await Promise.all([
-      import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
-      import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
-      import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
-    ]);
-    fsMod=firestoreMod;
-    const cfg=JSON.parse(__firebase_config);
-    const app=appMod.initializeApp(cfg);
-    auth=authMod.getAuth(app);
-    db=firestoreMod.getFirestore(app);
-    if(typeof __initial_auth_token!=='undefined'&&__initial_auth_token){
-      await authMod.signInWithCustomToken(auth,__initial_auth_token);
-    }else{
-      await authMod.signInAnonymously(auth);
-    }
-    authMod.onAuthStateChanged(auth,(u)=>{
-      if(u){user=u;connectRoom(roomCode)}
-    });
-  }catch(e){
-    $('syncText').textContent=`房間 ${roomCode}（本機預覽）`;
-  }
-}
-
-document.querySelectorAll('nav a').forEach(a=>{
-  a.addEventListener('click',(e)=>{
-    e.preventDefault();
-    const h=a.getAttribute('href').slice(1);
-    try{history.replaceState(null,'','#'+h)}catch(_){}
-    V.forEach(v=>$('v-'+v).classList.toggle('on',v===h));
-    document.querySelectorAll('nav a').forEach(el=>el.classList.toggle('on',el===a));
-    window.scrollTo(0,0);
-  });
-});
-
-$('shareBtn').onclick=()=>{$('roomCodeText').textContent=roomCode;$('shareModal').classList.add('open')};
-$('closeShare').onclick=()=>$('shareModal').classList.remove('open');
-$('shareModal').onclick=(e)=>{if(e.target===$('shareModal'))$('shareModal').classList.remove('open')};
-$('copyShareUrl').onclick=()=>{
-  const isSandbox=!location.origin||location.origin==='null'||location.protocol==='about:'||location.protocol==='blob:';
-  const shareText=isSandbox?`【河口湖×東京 7天6夜】共用房間代碼：${roomCode}（部署網址後方加上 ?room=${roomCode} 即可同步）`:`${location.origin}${location.pathname}?room=${encodeURIComponent(roomCode)}`;
-  const inp=document.createElement('input');inp.value=shareText;document.body.appendChild(inp);inp.select();
-  try{document.execCommand('copy');toast(isSandbox?'已複製房間代碼與同步說明！':'已複製專屬同步連結！')}catch(e){toast('房間代碼：'+roomCode)}
-  document.body.removeChild(inp);
-};
-$('joinRoomBtn').onclick=()=>{
-  const v=$('roomInput').value.trim().toUpperCase();
-  if(!v)return;
-  $('roomInput').value='';
-  $('shareModal').classList.remove('open');
-  connectRoom(v);
-  toast('已切換至房間 '+v);
-};
-
-$('closeLink').onclick=()=>$('linkModal').classList.remove('open');
-$('linkModal').onclick=(e)=>{if(e.target===$('linkModal'))$('linkModal').classList.remove('open')};
-$('copyLinkBtn').onclick=()=>{
-  const box=$('linkUrlBox');box.select();
-  try{document.execCommand('copy');toast('已複製連結網址！')}catch(e){}
-  $('linkModal').classList.remove('open');
-};
-document.addEventListener('click',(e)=>{
-  const a=e.target.closest('a[href]');
-  if(!a||a.id==='directLinkBtn')return;
-  const href=a.getAttribute('href')||'';
-  if(href.startsWith('#'))return;
-  if(href.startsWith('tel:')){
-    e.preventDefault();
-    const num=href.replace('tel:','');
-    $('linkTitle').textContent='📞 飯店電話';
-    $('linkUrlBox').value=num;
-    $('directLinkBtn').href=href;
-    $('linkModal').classList.add('open');
-    return;
-  }
-  if(/^https?:\/\//i.test(href)){
-    const isSandbox=!location.origin||location.origin==='null'||location.protocol==='about:'||location.protocol==='blob:';
-    if(isSandbox){
-      e.preventDefault();
-      $('linkTitle').textContent='🔗 '+a.textContent.trim();
-      $('linkUrlBox').value=href;
-      $('directLinkBtn').href=href;
-      $('linkModal').classList.add('open');
-    }
-  }
-});
-
-renderSum();renderBk();renderBu();route();
-show(0,0);renderAllLists();
+el.addEventListener('change',e=>{S[e.target.dataset.k]=e.target.checked;try{localStorage.setItem('trip-chk',JSON.stringify(S))}catch(_){}upd()});upd()}
+list('todo',L.todo);list('pre',L.pre);list('pack',L.pack);list('docs',L.docs);list('fin',L.fin);
 const dep=new Date('2026-12-06T06:50:00+08:00');
 function tick(){let s=Math.max(0,Math.floor((dep-Date.now())/1000));$('cd').textContent=Math.floor(s/86400);$('ch').textContent=Math.floor(s%86400/3600);$('cm').textContent=Math.floor(s%3600/60);if(!s)$('cdnote').textContent='出發囉！'}
 tick();setInterval(tick,30000);
-initSync();
 </script>
 </body>
 </html>
